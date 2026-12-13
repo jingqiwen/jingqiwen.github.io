@@ -7,8 +7,9 @@
   <meta name="description" content="温景淇的学术主页。太原工业学院电子信息工程，关注嵌入式系统、机器人与智能感知。">
   <meta name="theme-color" content="#12101b">
   <link rel="icon" href="assets/avatar.jpg" type="image/jpeg">
-  <link rel="stylesheet" href="site.css">
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="site.css?v=honors-video">
+  <script defer src="site.js?v=honors-video"></script>
+  <script defer src="honors.js?v=honors-video"></script>
   <script defer src="particles.js"></script>
 </head>
 <body>
@@ -90,14 +91,24 @@
       </div>
     </section>
 
-    <section id="awards" class="awards band">
-      <div class="wrap split">
-        <div class="section-head"><p class="eyebrow">HONORS & PATENT</p><h2 data-en="Honors and patent">荣誉与专利</h2></div>
-        <div class="timeline">
-          <article><time datetime="2026">2026</time><div><h3 data-en="9th China University Intelligent Robot Creative Competition">第九届中国高校智能机器人创意大赛</h3><p data-en="National Third Prize · Shanxi regional Grand Prize">全国三等奖 · 山西赛区特等奖</p></div></article>
-          <article><time datetime="2026">2026</time><div><h3 data-en="National 3D Digital Innovation Design Competition">全国三维数字化创新设计大赛 · 18 周年精英联赛</h3><p data-en="National Second Prize, Table Tennis Serving, Collection and Sorting System. National Third Prize, Barnacle Cleaning Robot. Both were team entries.">团队作品「乒乓球收发分拣系统」获全国二等奖，「藤壶清理机器人」获全国三等奖。</p></div></article>
-          <article><time datetime="2026">2026</time><div><h3 data-en="Soil testing vehicle with an onboard probe mechanism">一种带车载探针机构的土壤检测车</h3><p data-en="Patent application accepted for processing">专利申请已受理</p></div></article>
-          <article><time datetime="2024">2024</time><div><h3 data-en="19th National University Smart Car Competition">第十九届全国大学生智能汽车竞赛</h3><p data-en="Third Prize, Shanxi Outdoor Autonomous Driving Challenge">山西室外智能驾驶挑战赛三等奖</p></div></article>
+    <section id="awards" class="awards" aria-labelledby="honor-title">
+      <div class="honor-gallery band">
+        <div class="wrap">
+          <div class="section-head"><p class="eyebrow">HONORS &amp; PATENT</p><h2 id="honor-title" data-en="Honors and patent">荣誉与专利</h2></div>
+          <div class="honor-filters" role="group" aria-label="筛选荣誉" data-en-label="Filter honors">
+            <button type="button" data-honor-filter="all" aria-pressed="true" data-en="All">全部</button>
+            <button type="button" data-honor-filter="national" aria-pressed="false" data-en="National">国家级</button>
+            <button type="button" data-honor-filter="regional" aria-pressed="false" data-en="Regional">省级及区域赛</button>
+            <button type="button" data-honor-filter="campus" aria-pressed="false" data-en="University">校级</button>
+            <button type="button" data-honor-filter="other" aria-pressed="false" data-en="Projects and patent">立项与专利</button>
+          </div>
+          <div id="honor-grid" class="honor-grid"></div>
+        </div>
+      </div>
+      <div class="band">
+        <div class="wrap split">
+          <div class="section-head"><p class="eyebrow">TIMELINE</p><h2 data-en="Honors timeline">荣誉年表</h2></div>
+          <div id="honor-timeline" class="timeline"></div>
         </div>
       </div>
     </section>
@@ -120,7 +131,18 @@
       <button class="dialog-close" type="button" aria-label="关闭" data-en-label="Close" autofocus>×</button>
       <h2 id="dialog-title"></h2><p id="dialog-description"></p>
       <div id="dialog-media"></div>
+      <div id="dialog-playback" class="playback-bar" hidden>
+        <p id="dialog-status" role="status"></p>
+        <div><button id="dialog-retry" type="button" data-en="Retry playback">重试播放</button><a id="dialog-direct" target="_blank" rel="noopener" data-en="Open full MP4 ↗">打开完整 MP4 ↗</a></div>
+      </div>
       <div id="dialog-playlist" class="playlist" hidden></div>
+    </div>
+  </dialog>
+  <dialog id="honor-dialog" aria-labelledby="certificate-title">
+    <div class="dialog-body">
+      <button class="dialog-close" type="button" aria-label="关闭证书" data-en-label="Close certificate" autofocus>×</button>
+      <h2 id="certificate-title"></h2>
+      <img alt="">
     </div>
   </dialog>
   <span class="earth-cursor" aria-hidden="true"><span>🌍</span></span>

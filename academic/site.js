@@ -48,6 +48,10 @@ const dialogTitle = document.querySelector('#dialog-title');
 const dialogDescription = document.querySelector('#dialog-description');
 const dialogMedia = document.querySelector('#dialog-media');
 const playlist = document.querySelector('#dialog-playlist');
+const playback = document.querySelector('#dialog-playback');
+const playbackStatus = document.querySelector('#dialog-status');
+const directVideo = document.querySelector('#dialog-direct');
+const retryVideo = document.querySelector('#dialog-retry');
 const textBindings = [];
 for (const [selector, attribute, key] of [
   ['[data-en]', 'textContent', 'en'],
@@ -89,31 +93,78 @@ for (const button of document.querySelectorAll('[data-open]')) {
     const media = document.createElement(project.clips ? 'video' : 'img');
     playlist.replaceChildren();
     playlist.hidden = !project.clips;
+    playback.hidden = !project.clips;
     if (project.clips) {
       if (project.image) media.poster = 'assets/' + project.image;
       media.controls = true;
       media.playsInline = true;
       media.preload = 'metadata';
-      media.setAttribute('aria-label', title);
-      function showClip(index) {
+      const messages = language === 'en' ?
+        ['Loading video…', 'Video is taking longer to load. You can retry or open the full MP4.', 'Playback failed. Retry or open the full MP4.'] :
+        ['视频加载中…', '视频加载较慢，可重试或直接打开完整 MP4。', '视频播放失败，可重试或直接打开完整 MP4。'];
+      let selected = -1;
+      let timer;
+      let usingMp4 = false;
+      function showLoading() {
+        clearTimeout(timer);
+        playbackStatus.textContent = messages[0];
+        timer = setTimeout(() => { playbackStatus.textContent = messages[1]; }, 8500);
+      }
+      function clearStatus() {
+        clearTimeout(timer);
+        playbackStatus.textContent = '';
+      }
+      function playSelected() {
+        media.play().catch(error => {
+          if (error.name === 'NotAllowedError') clearStatus();
+        });
+      }
+      function showClip(index, play = false, reload = false) {
+        if (index === selected && !reload) {
+          if (play) playSelected();
+          return;
+        }
+        selected = index;
         const clip = project.clips[index];
-        media.src = 'assets/full/' + clip[0] + '.mp4';
+        const source = 'assets/full/' + clip[0];
+        directVideo.href = source + '.mp4';
+        usingMp4 = !media.canPlayType('video/webm; codecs="vp9,opus"');
+        media.src = usingMp4 ? source + '.mp4' : source + '.webm';
         media.setAttribute('aria-label', clip[language === 'en' ? 2 : 1]);
         [...playlist.children].forEach((control, i) => control.setAttribute('aria-pressed', String(i === index)));
+        showLoading();
+        if (play) playSelected();
       }
+      media.addEventListener('loadeddata', clearStatus);
+      media.addEventListener('playing', clearStatus);
+      media.addEventListener('waiting', showLoading);
+      media.addEventListener('error', () => {
+        if (!usingMp4) {
+          usingMp4 = true;
+          media.src = directVideo.href;
+          showLoading();
+          playSelected();
+          return;
+        }
+        clearTimeout(timer);
+        playbackStatus.textContent = messages[2];
+      });
+      retryVideo.onclick = () => showClip(selected, true, true);
+      dialog.addEventListener('close', () => { clearTimeout(timer); retryVideo.onclick = null; }, {once:true});
       for (const [index, clip] of project.clips.entries()) {
         const control = document.createElement('button');
         control.type = 'button';
         control.textContent = clip[language === 'en' ? 2 : 1];
-        control.addEventListener('click', () => showClip(index));
+        control.addEventListener('click', () => showClip(index, true));
         playlist.append(control);
       }
+      dialogMedia.replaceChildren(media);
       showClip(0);
     } else {
       media.src = 'assets/' + project.image;
       media.alt = title;
     }
-    dialogMedia.replaceChildren(media);
+    if (!project.clips) dialogMedia.replaceChildren(media);
     dialog.showModal();
   });
 }
@@ -125,7 +176,7 @@ const earth = document.querySelector('.earth-cursor');
 const finePointer = matchMedia('(hover:hover) and (pointer:fine)');
 function hideEarth() { document.body.classList.remove('earth-active'); }
 window.addEventListener('pointermove', event => {
-  if (!finePointer.matches || event.pointerType !== 'mouse' || dialog.open || event.target.closest('video')) return hideEarth();
+  if (!finePointer.matches || event.pointerType !== 'mouse' || event.target.closest('dialog, video')) return hideEarth();
   earth.style.transform = 'translate(' + (event.clientX - 16) + 'px,' + (event.clientY - 16) + 'px)';
   earth.classList.toggle('is-hover', Boolean(event.target.closest('a,button,summary')));
   document.body.classList.add('earth-active');
