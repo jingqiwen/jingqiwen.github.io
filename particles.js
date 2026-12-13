@@ -1,0 +1,292 @@
+(function () {
+  "use strict";
+
+  const figure = document.getElementById("particle-galaxy");
+  if (!figure) return;
+
+  const canvas = figure.querySelector("canvas");
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const pauseButton = document.getElementById("galaxy-pause");
+  const resetButton = document.getElementById("galaxy-reset");
+  const keyboardHelp = document.getElementById("galaxy-keys");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const tau = Math.PI * 2;
+  const palette = ["#b2f3ff", "#5cd3ff", "#a5a5ff", "#e4ceff", "#fff0cb"];
+  const initialTilt = 0.92;
+  const initialTurn = -0.12;
+  const centerX = () => width * (width < 621 ? 0.58 : 0.72);
+  const centerY = () => height * (width < 621 ? 0.72 : 0.51);
+
+  let width = 0;
+  let height = 0;
+  let scale = 0;
+  let compact;
+  let stars;
+  let particles;
+  let tilt = initialTilt;
+  let turn = initialTurn;
+  let spin = 0;
+  let paused = false;
+  let inView = true;
+  let frameId = 0;
+  let lastFrame = null;
+  let pointer = null;
+  let drag = null;
+  let burst = null;
+
+  function scatter() {
+    return (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
+  }
+
+  function buildParticles(count) {
+    return Array.from({ length: count }, (_, index) => {
+      const core = index < count * 0.18;
+      const radius = core ? Math.pow(Math.random(), 1.7) * 0.27 : 0.14 + Math.random() * 0.99;
+      const arm = (index % 3) * tau / 3;
+      const angle = core ? Math.random() * tau : arm + 5.1 * radius + scatter() * 0.78;
+      const color = core ? 4 : (index % 11 === 0 ? 3 : (index % 3 + (radius > 0.83 ? 1 : 0)));
+      return {
+        x: Math.cos(angle) * radius,
+        y: Math.sin(angle) * radius,
+        z: scatter() * (core ? 0.21 : 0.14 - radius * 0.07),
+        size: 0.55 + Math.pow(Math.random(), 2) * (core ? 1.6 : 1.3),
+        opacity: (core ? 0.42 : 0.23) + Math.random() * 0.55,
+        color: palette[color]
+      };
+    });
+  }
+
+  function resize() {
+    const bounds = canvas.getBoundingClientRect();
+    const small = bounds.width < 430;
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2);
+    width = bounds.width;
+    height = bounds.height;
+    scale = Math.min(width * (width < 621 ? 0.42 : 0.29), height * 0.65);
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(height * pixelRatio);
+    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+    if (compact !== small) {
+      compact = small;
+      particles = buildParticles(small ? 980 : 1880);
+      stars = Array.from({ length: small ? 45 : 78 }, () => ({
+        x: Math.random(), y: Math.random(), opacity: 0.11 + Math.random() * 0.40
+      }));
+    }
+    scheduleDraw();
+  }
+
+  function draw(burstAge) {
+    ctx.clearRect(0, 0, width, height);
+    const cx = centerX();
+    const cy = centerY();
+
+    ctx.fillStyle = palette[0];
+    for (const star of stars) {
+      ctx.globalAlpha = star.opacity;
+      ctx.fillRect(star.x * width, star.y * height, 1, 1);
+    }
+
+    const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, scale * 0.51);
+    glow.addColorStop(0, "rgba(255, 217, 147, .28)");
+    glow.addColorStop(0.38, "rgba(164, 129, 235, .15)");
+    glow.addColorStop(1, "rgba(88, 136, 232, 0)");
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, width, height);
+
+    const cosSpin = Math.cos(spin);
+    const sinSpin = Math.sin(spin);
+    const cosTilt = Math.cos(tilt);
+    const sinTilt = Math.sin(tilt);
+    const cosTurn = Math.cos(turn);
+    const sinTurn = Math.sin(turn);
+    const influence = compact ? 62 : 86;
+    const rippleRadius = burstAge * (scale * 0.003 + 0.07);
+
+    for (const particle of particles) {
+      const orbitX = particle.x * cosSpin - particle.y * sinSpin;
+      const orbitY = particle.x * sinSpin + particle.y * cosSpin;
+      const tiltedY = orbitY * cosTilt - particle.z * sinTilt;
+      const tiltedZ = orbitY * sinTilt + particle.z * cosTilt;
+      const rotatedX = orbitX * cosTurn + tiltedZ * sinTurn;
+      const depth = tiltedZ * cosTurn - orbitX * sinTurn;
+      const perspective = 1 / (1 - depth * 0.25);
+      let x = cx + (rotatedX * 0.96 + tiltedY * 0.28) * scale * perspective;
+      let y = cy + (tiltedY * 0.96 - rotatedX * 0.28) * scale * perspective;
+
+      if (pointer && !drag && !reducedMotion.matches) {
+        const dx = x - pointer.x;
+        const dy = y - pointer.y;
+        const distance = Math.hypot(dx, dy);
+        const push = Math.max(0, 1 - distance / influence) ** 2;
+        x += dx * push * 1.35;
+        y += dy * push * 1.35;
+      }
+
+      if (burst) {
+        const dx = x - burst.x;
+        const dy = y - burst.y;
+        const distance = Math.hypot(dx, dy);
+        const wave = Math.max(0, 1 - Math.abs(distance - rippleRadius) / 62);
+        const push = wave * (1 - burstAge / 740) * 43 / Math.max(12, distance);
+        x += dx * push;
+        y += dy * push;
+      }
+
+      const size = particle.size * perspective;
+      ctx.globalAlpha = Math.min(1, particle.opacity * perspective);
+      ctx.fillStyle = particle.color;
+      ctx.fillRect(x, y, size, size);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function scheduleDraw() {
+    if (!frameId && inView && !document.hidden) frameId = requestAnimationFrame(render);
+  }
+
+  function render(time) {
+    frameId = 0;
+    const autoRotate = !paused && !reducedMotion.matches;
+    if (autoRotate && lastFrame !== null) spin += Math.min(time - lastFrame, 34) * 0.00015;
+    lastFrame = autoRotate ? time : null;
+
+    const burstAge = burst ? Math.max(0, time - burst.started) : 0;
+    if (burstAge >= 740) burst = null;
+    draw(burstAge);
+    if (autoRotate || burst) scheduleDraw();
+  }
+
+  function updateVisibility() {
+    if (!inView || document.hidden) {
+      cancelAnimationFrame(frameId);
+      frameId = 0;
+      lastFrame = null;
+      pointer = null;
+      burst = null;
+      return;
+    }
+    scheduleDraw();
+  }
+
+  function updateMotionPreference() {
+    pauseButton.hidden = reducedMotion.matches;
+    keyboardHelp.textContent = reducedMotion.matches
+      ? "方向键旋转，Home 键复位。"
+      : "方向键旋转，空格键触发粒子飞溅，Home 键复位。";
+    if (reducedMotion.matches) burst = null;
+    scheduleDraw();
+  }
+
+  function resetView() {
+    tilt = initialTilt;
+    turn = initialTurn;
+    spin = 0;
+    pointer = null;
+    burst = null;
+    scheduleDraw();
+  }
+
+  function splash(x, y) {
+    if (reducedMotion.matches) return;
+    burst = { x, y, started: performance.now() };
+    scheduleDraw();
+  }
+
+  function rotate(horizontal, vertical) {
+    turn = (turn + horizontal) % tau;
+    tilt = Math.max(-1.45, Math.min(1.45, tilt + vertical));
+    scheduleDraw();
+  }
+
+  function point(event) {
+    const bounds = canvas.getBoundingClientRect();
+    return { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
+  }
+
+  canvas.addEventListener("pointerdown", (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    const { x, y } = point(event);
+    drag = { id: event.pointerId, x, y, moved: false };
+    pointer = null;
+    canvas.setPointerCapture(event.pointerId);
+  });
+
+  canvas.addEventListener("pointermove", (event) => {
+    if (!event.isPrimary) return;
+    const { x, y } = point(event);
+    if (drag?.id === event.pointerId) {
+      const dx = x - drag.x;
+      const dy = y - drag.y;
+      if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+      drag.moved = true;
+      drag.x = x;
+      drag.y = y;
+      rotate(dx * 0.009, dy * 0.009);
+    } else if (event.pointerType === "mouse" && !reducedMotion.matches) {
+      pointer = { x, y };
+      scheduleDraw();
+    }
+  });
+
+  canvas.addEventListener("pointerup", (event) => {
+    if (drag?.id !== event.pointerId) return;
+    if (!drag.moved) {
+      const { x, y } = point(event);
+      splash(x, y);
+    }
+    drag = null;
+  });
+
+  canvas.addEventListener("lostpointercapture", () => { drag = null; });
+  canvas.addEventListener("pointerleave", () => {
+    pointer = null;
+    scheduleDraw();
+  });
+
+  const keyDirections = { ArrowLeft: [-0.15, 0], ArrowRight: [0.15, 0], ArrowUp: [0, -0.15], ArrowDown: [0, 0.15] };
+  canvas.addEventListener("keydown", (event) => {
+    const direction = keyDirections[event.key];
+    if (direction) rotate(...direction);
+    else if (event.key === "Home") resetView();
+    else if (event.code === "Space" && !reducedMotion.matches) splash(width * 0.5, height * 0.52);
+    else return;
+    event.preventDefault();
+  });
+
+  pauseButton.addEventListener("click", () => {
+    paused = !paused;
+    lastFrame = null;
+    pauseButton.setAttribute("aria-pressed", String(paused));
+    labelPause();
+    scheduleDraw();
+  });
+  function labelPause() {
+    const en = document.documentElement.lang === 'en';
+    const label = en ? (paused ? 'Play galaxy' : 'Pause galaxy') : (paused ? '播放星云' : '暂停星云');
+    pauseButton.setAttribute('aria-label', label);
+    pauseButton.title = label;
+  }
+  document.addEventListener('site-language', labelPause);
+  labelPause();
+  resetButton.addEventListener("click", resetView);
+
+  figure.hidden = false;
+  resize();
+  updateMotionPreference();
+  if ("ResizeObserver" in window) new ResizeObserver(resize).observe(canvas);
+  else window.addEventListener("resize", resize);
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      updateVisibility();
+    }).observe(canvas);
+  }
+  document.addEventListener("visibilitychange", updateVisibility);
+  reducedMotion.addEventListener("change", updateMotionPreference);
+})();
