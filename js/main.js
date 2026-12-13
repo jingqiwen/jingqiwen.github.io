@@ -23,7 +23,7 @@
     initEarthCursor();     // 地球鼠标（并把鼠标坐标共享给星空背景）
     renderNav();           // 顶部导航
     renderToc();           // 左侧银河目录
-    renderHero();          // 首屏（含贪吃蛇）
+    renderHero();          // 首屏介绍和贪吃蛇
     renderSectionHeads();  // 各版块标题
     renderAbout();         // 关于我 + 教育经历
     renderSkills();        // 技能（单列进度条）
@@ -156,7 +156,7 @@
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) metaTheme.content = theme === "dark" ? "#081426" : "#29b6f6";
 
-    // 通知星空背景换色（暗色显示星空；亮色隐藏星空，改显示天地场景）
+    // 粒子背景随主题换色，亮色主题在粒子层下方显示天地场景
     if (window.heroBackground && window.heroBackground.setTheme) {
       window.heroBackground.setTheme(theme);
     }
@@ -175,7 +175,7 @@
 
   /* ------------------------------------------------------------------
    * 一.五、地球鼠标 + 星空鼠标追踪数据
-   *   地球持续自转；鼠标坐标写入 window.heroMouse，three-bg.js 每帧读取，
+   *   地球持续自转；鼠标坐标写入 window.heroMouse，由背景脚本读取，
    *   让星光视角跟随“地球”移动而变化。触屏设备自动跳过。
    * ------------------------------------------------------------------ */
   function initEarthCursor() {
@@ -302,7 +302,7 @@
   }
 
   /* ------------------------------------------------------------------
-   * 三、渲染首屏（左侧介绍 + 右侧贪吃蛇）
+   * 三、渲染首屏介绍和贪吃蛇
    * ------------------------------------------------------------------ */
   function renderHero() {
     const hero = SITE_CONFIG.hero || {};
@@ -350,10 +350,9 @@
 
     // 贪吃蛇模块
     if (SITE_CONFIG.snake && SITE_CONFIG.snake.enabled !== false) {
+      $("snake-game").hidden = false;
+      $("galaxy-game-link").hidden = false;
       renderSnakeCard();
-    } else {
-      const right = $("hero-right");
-      if (right) right.innerHTML = "";
     }
   }
 
@@ -2235,7 +2234,7 @@
       if (!snake) return;
       const target = event.target;
       const isTyping = target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA");
-      if (isTyping) return;
+      if (event.defaultPrevented || isTyping || target?.closest?.("#particle-galaxy")) return;
 
       const keyMap = {
         ArrowUp: "up", w: "up", W: "up",

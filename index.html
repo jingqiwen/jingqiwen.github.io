@@ -12,7 +12,7 @@
   <!-- 网站图标：由 js/config.js 自动写入 -->
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <!-- 全站样式 -->
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=particle-galaxy" />
 </head>
 <body>
   <!-- 无脚本提示：如果用户浏览器禁用了 JavaScript，则显示下面的提示 -->
@@ -64,18 +64,14 @@
   </header>
 
   <!-- ================================================================
-       全站星空层（暗色主题）：固定在视口最底层，覆盖首页和所有版块。
-       three-bg.js 把 canvas 画到这里：鼠标静止时星星自动流动/闪烁，
-       鼠标（地球光标）移动时整片星空跟随视角变化。
-       ================================================================ -->
-  <div class="star-field" id="star-field" aria-hidden="true"></div>
-
-  <!-- ================================================================
        亮色主题“宇宙 → 天空 → 大地”场景层（sky-scene.js 绘制）：
        随滚动高度出现火箭/卫星/飞机/无人机/热气球/树木/智能设备等，
        同样跟随鼠标移动；鼠标移出网页后所有物体回到原位。
        ================================================================ -->
   <div class="sky-scene" id="sky-scene" aria-hidden="true"></div>
+
+  <!-- 全站粒子背景：固定在视口，正文滚动时持续可见 -->
+  <div class="star-field" id="star-field" aria-hidden="true"><canvas></canvas></div>
 
   <!-- ================================================================
        左侧“银河目录”跳转栏：固定悬浮按钮 + 可展开面板
@@ -100,8 +96,8 @@
 
   <main>
     <!-- ================================================================
-         首屏 Hero：左侧自我介绍 + 右侧贪吃蛇装饰
-         背景：夜空星光（three-bg.js 绘制，星星会跟随鼠标/地球光标移动）
+         首屏 Hero：左侧自我介绍 + 右侧交互星云
+         背景：夜空星光（star-field.js 绘制）
          ================================================================ -->
     <section class="hero" id="home">
       <!-- 首屏光影装饰层：光斑/光束/光尘/流星（星空 canvas 已移到全站 #star-field 层） -->
@@ -125,8 +121,23 @@
         <!-- 左侧：文字介绍（由 config.js 渲染） -->
         <div class="hero-left" id="hero-left"></div>
 
-        <!-- 右侧：贪吃蛇装饰卡片（游戏画布与按钮由 main.js 创建） -->
-        <div class="hero-right" id="hero-right"></div>
+        <figure class="particle-galaxy" id="particle-galaxy" hidden>
+          <figcaption class="particle-galaxy-bar">
+            <h2>粒子星云</h2>
+            <div class="particle-galaxy-actions">
+              <button type="button" id="galaxy-pause" aria-label="暂停自动旋转" aria-pressed="false">暂停</button>
+              <button type="button" id="galaxy-reset">复位</button>
+            </div>
+          </figcaption>
+          <canvas tabindex="0" aria-label="可交互的粒子星云" aria-describedby="galaxy-help galaxy-keys"></canvas>
+          <p class="particle-galaxy-help" id="galaxy-help">
+            <span class="galaxy-pointer-hint">移动拨动 · 拖动旋转 · 点击飞溅</span>
+            <span class="galaxy-touch-hint">左右滑动旋转 · 轻点飞溅</span>
+            <span class="galaxy-static-hint">拖动或按方向键旋转</span>
+            <a href="#snake-game" id="galaxy-game-link" hidden>玩贪吃蛇</a>
+          </p>
+          <span class="sr-only" id="galaxy-keys">方向键旋转，空格键触发粒子飞溅，Home 键复位。</span>
+        </figure>
       </div>
 
       <!-- 向下滚动提示箭头 -->
@@ -135,6 +146,11 @@
         <span class="scroll-text">向下滚动</span>
       </a>
     </section>
+
+    <!-- 游戏画布与按钮由 main.js 创建 -->
+    <div class="container snake-game-section" id="snake-game" hidden>
+      <div class="hero-right" id="hero-right"></div>
+    </div>
 
     <!-- ================================================================
          关于我：个人简介 + 基本信息
@@ -286,16 +302,16 @@
 
   <!-- ================================================================
        脚本加载顺序（重要，不要改变顺序）：
-       1. Three.js CDN：为粒子背景提供 3D 能力（加载失败会自动降级为 2D 星空）
-       2. config.js：全站内容配置
-       3. three-bg.js：夜空星光背景（鼠标追踪）
-       4. main.js：页面渲染与全部交互逻辑
+       1. config.js：全站内容配置
+       2. star-field.js / sky-scene.js：全站背景
+       3. particle-galaxy.js：首屏交互星云
+       4. main.js：页面渲染与其它交互逻辑
        ================================================================ -->
-  <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
   <script defer src="js/config.js?v=20250206-award"></script>
-  <script defer src="js/three-bg.js?v=20250206"></script>
   <script defer src="js/sky-scene.js?v=20250206"></script>
-  <script defer src="js/main.js?v=20250206-award"></script>
+  <script defer src="js/star-field.js?v=particle-galaxy"></script>
+  <script defer src="js/particle-galaxy.js?v=particle-galaxy"></script>
+  <script defer src="js/main.js?v=particle-galaxy"></script>
 
   <!-- 不蒜子访问量统计脚本（在 config.js 中把 statsEnabled 设为 false 可不显示） -->
   <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>

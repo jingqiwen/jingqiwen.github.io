@@ -46,10 +46,6 @@
   /* 首屏背景光晕 */
   --hero-glow-1: rgba(127, 224, 255, 0.35);
   --hero-glow-2: rgba(41, 182, 246, 0.18);
-
-  /* 粒子（柔和星点）颜色，供 canvas 读取 */
-  --star-color: #7fd8ff;
-  --star-color-bright: #ffffff;
 }
 
 :root[data-theme="dark"] {
@@ -82,9 +78,6 @@
 
   --hero-glow-1: rgba(0, 123, 214, 0.28);
   --hero-glow-2: rgba(20, 94, 160, 0.20);
-
-  --star-color: #6fc7f5;
-  --star-color-bright: #dff2ff;
 }
 
 /* ---------------------------------------------------------------------
@@ -142,6 +135,12 @@ body::before {
   z-index: 0;
   pointer-events: none; /* 鼠标事件全部穿透到页面内容 */
   overflow: hidden;
+}
+
+:root[data-theme="dark"] .star-field {
+  background:
+    linear-gradient(120deg, rgba(5, 12, 27, 0.42), rgba(6, 13, 30, 0.15) 65%, rgba(5, 11, 26, 0.28)),
+    url("../assets/nebula-background.webp") center / cover no-repeat;
 }
 
 .star-field canvas {
@@ -702,8 +701,7 @@ body.earth-cursor-active * {
 /* 深色主题：首屏叠加轻微夜空渐变，星光层仍在下面透出 */
 :root[data-theme="dark"] .hero {
   background:
-    radial-gradient(110% 80% at 72% 16%, rgba(11, 39, 74, 0.42), transparent 58%),
-    radial-gradient(110% 80% at 18% 84%, rgba(5, 24, 48, 0.50), transparent 60%);
+    radial-gradient(95% 90% at 18% 55%, rgba(5, 13, 30, 0.55), transparent 72%);
 }
 
 /* 浅色主题：首屏只盖一层极淡的白纱，让后面的“宇宙→天空”渐变完整透出 */
@@ -717,15 +715,6 @@ body.earth-cursor-active * {
   inset: 0;
   z-index: 0;
   pointer-events: none; /* 让鼠标事件穿透到下方内容 */
-}
-
-.hero-bg canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  z-index: 1; /* 在光斑之上、内容之下 */
 }
 
 /* 流星：周期性地从夜空划过 */
@@ -853,10 +842,10 @@ body.earth-cursor-active * {
 
 /* 深色主题下，光斑不要太刺眼 */
 :root[data-theme="dark"] .light-orb {
-  opacity: 0.34;
+  opacity: 0.10;
 }
 :root[data-theme="dark"] .light-beam {
-  opacity: 0.20;
+  display: none;
 }
 
 .hero-inner {
@@ -866,6 +855,89 @@ body.earth-cursor-active * {
   grid-template-columns: 1.05fr 0.95fr;
   gap: 48px;
   align-items: center;
+}
+
+.particle-galaxy {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(127, 216, 255, 0.30);
+  border-radius: 24px;
+  background: #081426;
+  color: #e6f4ff;
+  box-shadow: 0 18px 64px rgba(4, 14, 32, 0.35);
+}
+
+.particle-galaxy-bar,
+.particle-galaxy-help {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 10px 16px;
+}
+
+.particle-galaxy-bar { border-bottom: 1px solid rgba(127, 216, 255, 0.15); }
+.particle-galaxy-bar h2 { font-size: 1rem; }
+.particle-galaxy-actions { display: flex; gap: 8px; }
+
+.particle-galaxy-actions button {
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid rgba(127, 216, 255, 0.30);
+  border-radius: 8px;
+  background: #11263f;
+  color: #e6f4ff;
+  font: inherit;
+  font-size: 0.82rem;
+}
+
+.particle-galaxy-actions button:hover,
+.particle-galaxy-actions button[aria-pressed="true"] { background: #1a3c5b; }
+
+.particle-galaxy canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.48;
+  background:
+    radial-gradient(ellipse at 51% 54%, rgba(75, 103, 182, 0.26), transparent 65%),
+    linear-gradient(148deg, #071222, #0b1d34);
+  touch-action: pan-y;
+}
+
+.particle-galaxy :focus-visible {
+  outline: 2px solid #8ee6ff;
+  outline-offset: -3px;
+}
+
+.particle-galaxy-help {
+  border-top: 1px solid rgba(127, 216, 255, 0.15);
+  color: #b5cbe0;
+  font-size: 0.8rem;
+}
+
+.particle-galaxy-help a { color: #a5e9ff; text-decoration: underline; text-underline-offset: 3px; }
+.particle-galaxy-help .galaxy-touch-hint,
+.particle-galaxy-help .galaxy-static-hint { display: none; }
+
+#galaxy-keys {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (pointer: coarse) {
+  .particle-galaxy-help .galaxy-pointer-hint { display: none; }
+  .particle-galaxy-help .galaxy-touch-hint { display: inline; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .particle-galaxy-help .galaxy-pointer-hint,
+  .particle-galaxy-help .galaxy-touch-hint { display: none; }
+  .particle-galaxy-help .galaxy-static-hint { display: inline; }
 }
 
 /* --- 左侧文字区 --- */
@@ -1075,7 +1147,9 @@ body.earth-cursor-active * {
 
 .social-btn svg { width: 20px; height: 20px; }
 
-/* --- 右侧：贪吃蛇装饰卡片 --- */
+/* --- 首屏下方：贪吃蛇 --- */
+.snake-game-section { margin-bottom: 44px; }
+
 .hero-right {
   display: flex;
   justify-content: center;
@@ -3317,14 +3391,14 @@ body.earth-cursor-active * {
 }
 
 @media (max-width: 1024px) {
-  /* 首屏改成上下排列：文字在上、贪吃蛇在下 */
+  /* 首屏改成上下排列：文字在上，星云在下 */
   .hero { padding-top: 120px; }
   .hero-inner { grid-template-columns: 1fr; gap: 40px; }
   .hero-left { text-align: center; }
   .hero-welcome { margin-left: auto; margin-right: auto; }
   .hero-desc { margin-left: auto; margin-right: auto; }
   .hero-badges, .hero-buttons, .hero-socials { justify-content: center; }
-  .hero-right { order: 2; }
+  .particle-galaxy { width: min(100%, 640px); justify-self: center; }
 
   /* 关于我改成单列 */
   .about-body { grid-template-columns: 1fr; }

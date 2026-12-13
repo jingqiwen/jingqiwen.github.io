@@ -9,7 +9,7 @@
 ## 一、本地预览（二选一）
 
 1. **最简单**：直接双击 `index.html` 即可在浏览器打开（所有脚本均为普通加载，不依赖本地服务器）。
-   - 注：Three.js 与访问量统计需要联网；若网络不通，星点背景会自动降级为 2D 星空，其余功能不受影响。
+   - 星空和首屏粒子使用本地 Canvas 脚本，离线也可显示。访问量统计需要联网。
 2. **推荐（更接近线上效果）**：用 VS Code 安装 Live Server 插件，右键 `index.html` → Open with Live Server。
 
 ## 二、修改内容（最重要的一步）
@@ -94,9 +94,9 @@
 - 按 F12 打开控制台查看报错，多半是 `config.js` 被改坏（缺逗号 / 引号）。
 - 检查文件名与路径是否和 `index.html` 中引用的一致。
 
-### 2. Three.js 粒子背景不显示？
-- 检查网络是否能访问 `cdn.jsdelivr.net`。无法访问时页面会自动降级为 2D 星空，不影响使用。
-- 如需完全离线：到 threejs.org 下载 `three.min.js` 放入 `js/`，再把 `index.html` 中 CDN 地址改为 `js/three.min.js` 即可。
+### 2. 想调整粒子背景？
+- 全站的星点由 `js/star-field.js` 绘制。深色主题的星云底图是 `assets/nebula-background.webp`。
+- 首屏可拖动的粒子星云由 `js/particle-galaxy.js` 绘制。
 
 ### 3. 访问量统计不显示？
 - “不蒜子”统计需要联网，并只能统计线上部署后的真实访问；本地打开时不会计数。
@@ -117,7 +117,9 @@
 │   └── style.css       # 全部样式（浅色/深色双主题）
 ├── js/
 │   ├── config.js       # ★ 全站内容配置（你只需改这里）
-│   ├── three-bg.js     # 天空柔和星点背景（自动降级）
+│   ├── star-field.js   # 全站粒子背景
+│   ├── sky-scene.js    # 亮色主题的天地场景
+│   ├── particle-galaxy.js # 首屏交互星云
 │   └── main.js         # 渲染与交互逻辑
 ├── assets/             # 头像、图标、照片、项目封面
 └── README.md           # 本说明文档
