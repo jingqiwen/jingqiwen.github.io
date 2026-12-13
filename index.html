@@ -1,128 +1,319 @@
-<!doctype html>
-<html lang="zh-CN">
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>温景淇 · 学术主页</title>
-  <meta name="description" content="温景淇的学术主页。太原工业学院电子信息工程，关注嵌入式系统、机器人与智能感知。">
-  <meta name="theme-color" content="#12101b">
-  <link rel="icon" href="assets/avatar.jpg" type="image/jpeg">
-  <link rel="stylesheet" href="site.css">
-  <script defer src="site.js"></script>
-  <script defer src="particles.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- 网站标题与简介：由 js/config.js 自动写入（请在 config.js 中修改） -->
+  <title>温景淇 | 个人学术主页</title>
+  <meta name="description" content="温景淇，电子信息工程专业本科生。这里是个人学术主页。" />
+  <meta name="author" content="温景淇" />
+  <!-- 初始即为深色星空主题，避免刷新时闪一下亮色 -->
+  <meta name="theme-color" content="#081426" />
+  <!-- 网站图标：由 js/config.js 自动写入 -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <!-- 全站样式 -->
+  <link rel="stylesheet" href="css/style.css?v=particle-galaxy" />
 </head>
 <body>
-  <a class="skip" href="#about" data-en="Skip to content">跳到正文</a>
-  <header class="header">
-    <div class="wrap header-row">
-      <a class="brand" href="#home" aria-label="Jingqi Wen · Home"><span class="brand-glyph" aria-hidden="true">✳</span><span>Jingqi Wen</span></a>
-      <nav aria-label="主要导航 / Main navigation">
-        <a href="#about" data-en="About">关于</a>
-        <a href="#projects" data-en="Projects">项目</a>
-        <a href="#awards" data-en="Honors">荣誉</a>
-        <a href="#notes" data-en="Notes">笔记</a>
-      </nav>
-      <button id="language" class="lang" type="button" aria-label="Switch to English">EN</button>
+  <!-- 无脚本提示：如果用户浏览器禁用了 JavaScript，则显示下面的提示 -->
+  <noscript>
+    <div style="position:fixed;inset:0;z-index:9999;background:#081426;color:#e6f4ff;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;">
+      本网站需要开启 JavaScript 才能显示完整内容，请开启后刷新页面。
     </div>
-  </header>
+  </noscript>
 
-  <main id="home">
-    <section class="hero" aria-labelledby="profile-title">
-      <div id="particle-galaxy" aria-hidden="true"><canvas id="particle-field"></canvas></div>
-      <div class="wrap hero-wrap">
-        <div class="hero-content">
-          <img class="profile-avatar" src="assets/avatar.jpg" width="74" height="74" alt="温景淇的头像" data-en-alt="Jingqi Wen's avatar">
-          <p class="hero-kicker"><i aria-hidden="true"></i><span data-en="Taiyuan Institute of Technology">太原工业学院 · 电子工程系</span></p>
-          <h1 id="profile-title" data-en="Jingqi Wen">温景淇</h1>
-          <p class="hero-name" data-en="温景淇">Jingqi Wen</p>
-          <p class="hero-description" data-en="Electronic Information Engineering undergraduate. My projects cover embedded systems, robotics, and sensing.">电子信息工程本科生，项目涉及嵌入式系统、机器人与智能感知。</p>
-          <div class="hero-actions">
-            <a class="primary" href="#projects"><span data-en="Explore projects">查看项目</span><span aria-hidden="true">↘</span></a>
-            <a class="github" href="https://github.com/jingqiwen" rel="me">GitHub <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-        <button type="button" class="motion" id="galaxy-reset" aria-label="复位星云" title="复位星云" data-en-label="Reset galaxy">↺</button>
-        <span id="galaxy-keys" hidden></span>
-        <button type="button" class="motion" id="galaxy-pause" aria-label="暂停粒子动画" aria-pressed="false">
-          <svg class="pause-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
-          <svg class="play-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 12 7-12 7z"/></svg>
+  <!-- ================================================================
+       顶部导航栏（毛玻璃效果，滚动后自动加深背景）
+       ================================================================ -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <!-- 左侧品牌区：内容（头像+姓名）由 config.js 渲染 -->
+      <a class="brand" href="#home" id="nav-brand" aria-label="返回首页"></a>
+
+      <!-- 桌面端导航链接：由 config.js 渲染（只显示 bar:true 的条目） -->
+      <nav class="nav-links" id="nav-links" aria-label="主导航"></nav>
+
+      <!-- 右侧操作按钮 -->
+      <div class="nav-actions">
+        <!-- 主题切换指路牌：放在按钮左边，箭头指向切换按钮 -->
+        <span class="theme-sign" aria-hidden="true">
+          <span class="theme-sign-arrow">➜</span>
+          <span class="theme-sign-text">点击切换明暗</span>
+        </span>
+
+        <!-- 明暗主题切换按钮（图标由 main.js 根据当前主题切换） -->
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">
+          <svg id="theme-icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg id="theme-icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- 移动端汉堡菜单按钮（桌面端隐藏） -->
+        <button class="icon-btn hamburger" id="hamburger" type="button" aria-label="打开导航菜单" aria-expanded="false">
+          <span></span><span></span><span></span>
         </button>
       </div>
+    </div>
+
+    <!-- 移动端下拉菜单：由 config.js 渲染，点击链接后自动收起 -->
+    <nav class="mobile-menu" id="mobile-menu" aria-label="移动端导航"></nav>
+  </header>
+
+  <!-- ================================================================
+       亮色主题“宇宙 → 天空 → 大地”场景层（sky-scene.js 绘制）：
+       随滚动高度出现火箭/卫星/飞机/无人机/热气球/树木/智能设备等，
+       同样跟随鼠标移动；鼠标移出网页后所有物体回到原位。
+       ================================================================ -->
+  <div class="sky-scene" id="sky-scene" aria-hidden="true"></div>
+
+  <!-- 全站粒子背景：固定在视口，正文滚动时持续可见 -->
+  <div class="star-field" id="star-field" aria-hidden="true"><canvas></canvas></div>
+
+  <!-- ================================================================
+       左侧“银河目录”跳转栏：固定悬浮按钮 + 可展开面板
+       每个版块跳转按钮前都有金星/狮子座/火星/土星等天体图标
+       ================================================================ -->
+  <button class="toc-toggle" id="toc-toggle" type="button" aria-label="打开银河目录" aria-expanded="false">
+    <span class="toc-toggle-icon">🪐</span>
+    <span class="toc-toggle-dot"></span>
+  </button>
+
+  <aside class="toc-panel" id="toc-panel" aria-label="页面跳转目录">
+    <div class="toc-head">
+      <div class="toc-head-text">
+        <strong id="toc-title">银河目录</strong>
+        <small id="toc-subtitle">随时跳转到任何版块</small>
+      </div>
+      <button class="toc-close" id="toc-close" type="button" aria-label="关闭银河目录">×</button>
+    </div>
+    <!-- 各版块跳转按钮：天体图标直接作为每个目录项的前缀，由 config.js 渲染 -->
+    <nav class="toc-links" id="toc-links" aria-label="版块目录"></nav>
+  </aside>
+
+  <main>
+    <!-- ================================================================
+         首屏 Hero：左侧自我介绍 + 右侧交互星云
+         背景：夜空星光（star-field.js 绘制）
+         ================================================================ -->
+    <section class="hero" id="home">
+      <!-- 首屏光影装饰层：光斑/光束/光尘/流星（星空 canvas 已移到全站 #star-field 层） -->
+      <div class="hero-bg" id="hero-bg" aria-hidden="true">
+        <!-- 动态光影层：大光斑 + 光束 + 光尘，营造空气感（CSS 动画） -->
+        <div class="light-orb orb-1"></div>
+        <div class="light-orb orb-2"></div>
+        <div class="light-orb orb-3"></div>
+        <div class="light-beam beam-1"></div>
+        <div class="light-beam beam-2"></div>
+        <div class="light-dust" style="--x:12%;--y:18%;"></div>
+        <div class="light-dust" style="--x:78%;--y:26%;"></div>
+        <div class="light-dust" style="--x:64%;--y:76%;"></div>
+        <div class="light-dust" style="--x:22%;--y:72%;"></div>
+        <!-- 流星：不定时划过夜空 -->
+        <span class="shooting-star shooting-1"></span>
+        <span class="shooting-star shooting-2"></span>
+      </div>
+
+      <div class="container hero-inner">
+        <!-- 左侧：文字介绍（由 config.js 渲染） -->
+        <div class="hero-left" id="hero-left"></div>
+
+        <figure class="particle-galaxy" id="particle-galaxy" hidden>
+          <figcaption class="particle-galaxy-bar">
+            <h2>粒子星云</h2>
+            <div class="particle-galaxy-actions">
+              <button type="button" id="galaxy-pause" aria-label="暂停自动旋转" aria-pressed="false">暂停</button>
+              <button type="button" id="galaxy-reset">复位</button>
+            </div>
+          </figcaption>
+          <canvas tabindex="0" aria-label="可交互的粒子星云" aria-describedby="galaxy-help galaxy-keys"></canvas>
+          <p class="particle-galaxy-help" id="galaxy-help">
+            <span class="galaxy-pointer-hint">移动拨动 · 拖动旋转 · 点击飞溅</span>
+            <span class="galaxy-touch-hint">左右滑动旋转 · 轻点飞溅</span>
+            <span class="galaxy-static-hint">拖动或按方向键旋转</span>
+            <a href="#snake-game" id="galaxy-game-link" hidden>玩贪吃蛇</a>
+          </p>
+          <span class="sr-only" id="galaxy-keys">方向键旋转，空格键触发粒子飞溅，Home 键复位。</span>
+        </figure>
+      </div>
+
+      <!-- 向下滚动提示箭头 -->
+      <a class="scroll-hint" href="#about" aria-label="向下滚动查看更多">
+        <span class="mouse"><span class="wheel"></span></span>
+        <span class="scroll-text">向下滚动</span>
+      </a>
     </section>
 
-    <section id="about" class="about band">
-      <div class="wrap about-layout">
-        <div><p class="eyebrow" data-en="Profile">ABOUT</p><h2 data-en="About me">关于我</h2></div>
-        <div class="about-copy">
-          <p data-en="I study Electronic Information Engineering at Taiyuan Institute of Technology. My project work includes microcontroller development, PCB design, mobile robot control, and sensor data acquisition.">我就读于太原工业学院电子信息工程专业，项目实践涉及单片机开发、PCB 设计、移动机器人控制和传感器数据采集。</p>
-          <dl class="focus">
-            <div><dt data-en="Embedded systems">嵌入式系统</dt><dd>STM32 · CH32V · PCB</dd></div>
-            <div><dt data-en="Robotics">机器人与控制</dt><dd data-en="Motor control · Prototyping">电机控制 · 机电集成</dd></div>
-            <div><dt data-en="Sensing">智能感知</dt><dd data-en="Machine vision · Sensor networks">机器视觉 · 多传感器采集</dd></div>
-          </dl>
-        </div>
+    <!-- 游戏画布与按钮由 main.js 创建 -->
+    <div class="container snake-game-section" id="snake-game" hidden>
+      <div class="hero-right" id="hero-right"></div>
+    </div>
+
+    <!-- ================================================================
+         关于我：个人简介 + 基本信息
+         ================================================================ -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head" data-head="about"></div>
+        <div class="about-body" id="about-body"></div>
       </div>
     </section>
 
-    <section id="projects" class="projects band">
-      <div class="wrap">
-        <div class="section-head"><p class="eyebrow">SELECTED WORK</p><h2 data-en="Selected projects">代表项目</h2></div>
-        <div class="project-grid">
-          <article class="project featured">
-            <button class="media" type="button" data-open="pingpong" aria-label="查看 Pingpong Master" data-en-label="View Pingpong Master"><img src="assets/pong-demo.jpg" alt="乒乓球机器人样机在实验室地面测试" data-en-alt="The table tennis robot prototype undergoing a lab test" width="1250" height="704" loading="lazy"><span class="media-arrow" aria-hidden="true">↗</span></button>
-            <div class="project-copy"><p class="project-type" data-en="Robotics · Machine vision">机器人 · 机器视觉</p><h3>Pingpong Master</h3><p data-en="A training system that serves, collects, and sorts table tennis balls. The collection module pairs visual recognition with a mobile chassis.">乒乓球智能训练系统，集发球、捡球和分拣于一体。捡球模块结合视觉识别与移动底盘。</p><button class="text-action" type="button" data-open="pingpong"><span data-en="Details & demo">项目与演示</span> <span aria-hidden="true">↗</span></button></div>
-          </article>
-          <article class="project featured">
-            <button class="media" type="button" data-open="soil" aria-label="查看土壤墒情检测智能车" data-en-label="View the soil sensing rover"><img src="assets/soil-robot.jpg" alt="履带式土壤检测车在户外测试" data-en-alt="Tracked soil sensing rover in an outdoor test" width="1250" height="704" loading="lazy"><span class="media-arrow" aria-hidden="true">↗</span></button>
-            <div class="project-copy"><p class="project-type" data-en="Embedded · Agricultural robotics">嵌入式 · 农业机器人</p><h3 data-en="Soil Sensing Rover">土壤墒情检测智能车</h3><p data-en="A tracked field robot with automated probes, soil and environmental sensors, and remote readings via OneNet.">履带平台搭载自动探针机构及土壤和环境传感器，并通过 OneNet 远程查看数据。</p><button class="text-action" type="button" data-open="soil"><span data-en="Project details">项目详情</span> <span aria-hidden="true">↗</span></button></div>
-          </article>
-        </div>
-        <div class="work-list">
-          <article><div><p class="project-type" data-en="Mobile robotics · Competition">移动机器人 · 竞赛</p><h3 data-en="Outdoor Autonomous Driving Smart Car">室外智能驾驶赛车</h3><p data-en="Team entry for the 19th National University Smart Car Competition, with footage from the outdoor course.">第十九届全国大学生智能汽车竞赛参赛作品，收录室外赛场视频。</p></div><button class="row-action" type="button" data-open="smartcar" aria-label="查看智能车参赛视频" data-en-label="View smart car videos">↗</button></article>
-          <article><div><p class="project-type" data-en="Underwater robotics · Mechanical design">水下机器人 · 机械设计</p><h3 data-en="Barnacle Cleaning Robot">藤壶清理机器人</h3><p data-en="A robot concept for removing barnacles from ship hulls, combining vectored propulsion, adhesion, and a cleaning module.">面向船体藤壶清理，方案集成矢量推进、吸附与清洁模块。</p></div><button class="row-action" type="button" data-open="underwater" aria-label="查看藤壶清理机器人" data-en-label="View the barnacle cleaning robot">↗</button></article>
-          <article><div><p class="project-type" data-en="RISC-V · Sensing & control">RISC-V · 感知与控制</p><h3 data-en="Smart Aquarium">观赏鱼智能生态鱼缸</h3><p data-en="A CH32V307-based system for water level, temperature, and lighting control, with scheduled feeding.">基于 CH32V307 的水位、温度和光照控制系统，支持定时喂食。</p></div><button class="row-action" type="button" data-open="aquarium" aria-label="查看智能生态鱼缸" data-en-label="View the smart aquarium">↗</button></article>
-          <article><div><p class="project-type" data-en="Android · Open source">Android · 开源</p><h3 data-en="Xiaowen Toolbox">小温工具箱</h3><p data-en="An offline-first Android toolbox for calculations, plotting, study, and media tasks.">离线优先的 Android 工具箱，涵盖计算、函数绘图、学习查询和影音处理。</p></div><a class="row-action" href="https://github.com/jingqiwen/xiaowen-toolbox" aria-label="小温工具箱 GitHub 仓库" data-en-label="Xiaowen Toolbox on GitHub">↗</a></article>
-          <article><div><p class="project-type" data-en="Embedded · Quadruped robotics">嵌入式 · 四足机器人</p><h3 data-en="Mambo Robot Dog">曼波机器狗</h3><p data-en="A quadruped integration project with STM32 firmware, a PCB, 3D-printed parts, voice recognition, and an Android controller.">四足机器人集成实践，资料包含 STM32 固件、电路板、3D 打印结构、语音模型和安卓控制端。</p></div></article>
-          <article><div><p class="project-type" data-en="Python · Interactive software">Python · 交互软件</p><h3 data-en="Lin Wang Zhe">林妄者</h3><p data-en="A Pygame action game with directional animation, obstacle-aware navigation, and scene rendering.">基于 Pygame 的 2D 动作游戏，包含多方向动画、障碍寻路和场景渲染。</p></div></article>
-          <article><div><p class="project-type" data-en="Engineering mathematics · Modeling">工程数学 · 建模</p><h3 data-en="Estimating Silicon Carbide Epitaxial Layer Thickness">碳化硅外延层厚度的确定</h3><p data-en="A mathematical modeling competition entry on estimating epitaxial layer thickness.">数学建模竞赛作品，围绕碳化硅外延层厚度的测量与求解展开。</p></div></article>
-          <article><div><p class="project-type" data-en="Science communication · Film">科学传播 · 视频</p><h3 data-en="What Is Artificial Intelligence?">什么是人工智能？</h3><p data-en="The complete competition entry for the 2025 science communication contest.">2025 年科普达人大赛参赛正片。</p></div><button class="row-action" type="button" data-open="science" aria-label="播放科普参赛正片" data-en-label="Play the complete science film">↗</button></article>
-        </div>
+    <!-- ================================================================
+         掌握技能：分组技能卡片 + 熟练度进度条
+         ================================================================ -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-head" data-head="skills"></div>
+        <div class="skills-grid" id="skills-grid"></div>
       </div>
     </section>
 
-    <section id="awards" class="awards band">
-      <div class="wrap split">
-        <div class="section-head"><p class="eyebrow">HONORS & PATENT</p><h2 data-en="Honors and patent">荣誉与专利</h2></div>
-        <div class="timeline">
-          <article><time datetime="2026">2026</time><div><h3 data-en="9th China University Intelligent Robot Creative Competition">第九届中国高校智能机器人创意大赛</h3><p data-en="National Third Prize · Shanxi regional Grand Prize">全国三等奖 · 山西赛区特等奖</p></div></article>
-          <article><time datetime="2026">2026</time><div><h3 data-en="National 3D Digital Innovation Design Competition">全国三维数字化创新设计大赛 · 18 周年精英联赛</h3><p data-en="National Second Prize, Table Tennis Serving, Collection and Sorting System. National Third Prize, Barnacle Cleaning Robot. Both were team entries.">团队作品「乒乓球收发分拣系统」获全国二等奖，「藤壶清理机器人」获全国三等奖。</p></div></article>
-          <article><time datetime="2026">2026</time><div><h3 data-en="Soil testing vehicle with an onboard probe mechanism">一种带车载探针机构的土壤检测车</h3><p data-en="Patent application accepted for processing">专利申请已受理</p></div></article>
-          <article><time datetime="2024">2024</time><div><h3 data-en="19th National University Smart Car Competition">第十九届全国大学生智能汽车竞赛</h3><p data-en="Third Prize, Shanxi Outdoor Autonomous Driving Challenge">山西室外智能驾驶挑战赛三等奖</p></div></article>
-        </div>
+    <!-- ================================================================
+         参加比赛及获奖情况：奖状墙（位于学习经历之前）
+         ================================================================ -->
+    <section class="section" id="awards">
+      <div class="container">
+        <div class="section-head" data-head="awards"></div>
+        <div class="filter-bar" id="award-filters" role="tablist" aria-label="奖项分类筛选"></div>
+        <div class="awards-wall" id="awards-grid"></div>
       </div>
     </section>
 
-    <section id="notes" class="notes band">
-      <div class="wrap split">
-        <div class="section-head"><p class="eyebrow">LAB NOTES</p><h2 data-en="Lab notes">实验笔记</h2></div>
-        <div class="note-list">
-          <details><summary><span data-en="An interactive way to learn complex functions">用交互练习理解复变函数</span><span class="chevron" aria-hidden="true">⌄</span></summary><p data-en="In an open laboratory course, I turned Laurent series, singularities, and analyticity into small exercises. For singularities, the program generates functions with removable singularities, poles, or essential singularities, then asks the learner to classify them.">在开放性实验中，我把洛朗级数、孤立奇点分类和解析性判定做成了交互练习。以奇点分类为例，程序随机生成含可去奇点、极点或本性奇点的函数，让学习者判断其类型。</p></details>
-          <details><summary><span data-en="From soil probes to remote readings">从双探针采样到远程读数</span><span class="chevron" aria-hidden="true">⌄</span></summary><p data-en="A pilot probe opens a path and checks for resistance before the sensing probe reaches the sample depth. The controller combines soil and environmental readings and sends them to OneNet for remote monitoring.">先导探针先预打孔并检测阻力，检测探针随后下探取样。控制端汇总土壤和环境两路读数，经 OneNet 上传，供远程监测。</p></details>
-        </div>
+    <!-- ================================================================
+         项目成果展示及资料：分类筛选 + 项目卡片网格
+         （位于奖项与学习经历之间）
+         ================================================================ -->
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <div class="section-head" data-head="projects"></div>
+        <div class="filter-bar" id="project-filters" role="tablist" aria-label="项目分类筛选"></div>
+        <div class="project-grid" id="project-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         学习经历：大日记本
+         ================================================================ -->
+    <section class="section" id="research">
+      <div class="container">
+        <div class="section-head" data-head="research"></div>
+        <div class="timeline" id="research-list"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         我的笔记：笔记卡片
+         ================================================================ -->
+    <section class="section section-alt" id="notes">
+      <div class="container">
+        <div class="section-head" data-head="notes"></div>
+        <div class="notes-grid" id="notes-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         光影瞬间：照片墙 / 头像更多展示位（点击可放大查看）
+         ================================================================ -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-head" data-head="gallery"></div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         联系我：社交链接卡片
+         ================================================================ -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="section-head" data-head="contact"></div>
+        <div class="contact-grid" id="contact-grid"></div>
       </div>
     </section>
   </main>
 
-  <footer><div class="wrap footer-row"><span>© 2026 Jingqi Wen</span><div><a href="legacy.html" data-en="Previous site ↗">旧版资料与笔记 ↗</a><a href="https://github.com/jingqiwen" rel="me">GitHub ↗</a><a href="#home" data-en="Back to top ↑">返回顶部 ↑</a></div></div></footer>
+  <!-- ================================================================
+       页脚：访问量统计 + 版权 + ICP 备案号
+       ================================================================ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="site-stats">
+        <span id="busuanzi_container_site_pv" style="display:none;">
+          本站总访问量 <span id="busuanzi_value_site_pv">0</span> 次
+        </span>
+        <span class="stat-divider" aria-hidden="true">·</span>
+        <span id="busuanzi_container_site_uv" style="display:none;">
+          访客数 <span id="busuanzi_value_site_uv">0</span> 人
+        </span>
+        <span id="stat-fallback" style="display:none;">访问统计加载中…</span>
+      </div>
 
-  <dialog id="project-dialog" aria-labelledby="dialog-title">
-    <div class="dialog-body">
-      <button class="dialog-close" type="button" aria-label="关闭" data-en-label="Close" autofocus>×</button>
-      <h2 id="dialog-title"></h2><p id="dialog-description"></p>
-      <div id="dialog-media"></div>
-      <div id="dialog-playlist" class="playlist" hidden></div>
+      <p class="copyright" id="footer-copyright"></p>
+      <p class="icp" id="footer-icp"></p>
     </div>
-  </dialog>
-  <span class="earth-cursor" aria-hidden="true"><span>🌍</span></span>
+  </footer>
+
+  <!-- 照片灯箱：点击照片后显示大图 -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="照片预览" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="关闭预览">×</button>
+    <button class="lightbox-prev" id="lightbox-prev" type="button" aria-label="上一张">‹</button>
+    <figure class="lightbox-body">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption>
+        <span class="lightbox-title" id="lightbox-title"></span>
+        <span class="lightbox-desc" id="lightbox-desc"></span>
+      </figcaption>
+    </figure>
+    <button class="lightbox-next" id="lightbox-next" type="button" aria-label="下一张">›</button>
+  </div>
+
+  <!-- 通用媒体全屏预览：日记本里的图片/视频点击后放大查看 -->
+  <div class="media-lightbox" id="media-lightbox" role="dialog" aria-modal="true" aria-label="媒体全屏预览" hidden>
+    <button class="media-lightbox-close" id="media-lightbox-close" type="button" aria-label="关闭预览">×</button>
+    <figure class="media-lightbox-body">
+      <img id="media-lightbox-img" src="" alt="" hidden />
+      <video id="media-lightbox-video" controls hidden></video>
+      <figcaption id="media-lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <!-- 轻提示气泡：复制邮箱/QQ 成功后显示 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Steam 风格成就弹出区：贪吃蛇达到死亡次数成就时显示 -->
+  <div class="achievement-box" id="achievement-box" aria-live="polite"></div>
+
+  <!-- 回到顶部悬浮按钮 -->
+  <button class="back-top" id="back-top" type="button" aria-label="回到顶部">↑</button>
+
+  <!-- ================================================================
+       地球鼠标：进入网站后替换默认鼠标，地球会持续自转，
+       星空的视角会跟随这颗“地球”的移动而变化（触屏设备自动隐藏）
+       ================================================================ -->
+  <div class="earth-cursor" id="earth-cursor" aria-hidden="true">
+    <span class="earth-cursor-spin">🌍</span>
+    <span class="earth-cursor-orbit"></span>
+    <span class="earth-cursor-glow"></span>
+  </div>
+
+  <!-- ================================================================
+       脚本加载顺序（重要，不要改变顺序）：
+       1. config.js：全站内容配置
+       2. star-field.js / sky-scene.js：全站背景
+       3. particle-galaxy.js：首屏交互星云
+       4. main.js：页面渲染与其它交互逻辑
+       ================================================================ -->
+  <script defer src="js/config.js?v=20250206-award"></script>
+  <script defer src="js/sky-scene.js?v=20250206"></script>
+  <script defer src="js/star-field.js?v=particle-galaxy"></script>
+  <script defer src="js/particle-galaxy.js?v=particle-galaxy"></script>
+  <script defer src="js/main.js?v=particle-galaxy"></script>
+
+  <!-- 不蒜子访问量统计脚本（在 config.js 中把 statsEnabled 设为 false 可不显示） -->
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 </body>
 </html>
