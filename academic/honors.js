@@ -23,6 +23,11 @@ const honors = [
 const honorGrid = document.querySelector('#honor-grid');
 const honorTimeline = document.querySelector('#honor-timeline');
 const honorDialog = document.querySelector('#honor-dialog');
+const hoverPreview = document.querySelector('#honor-hover');
+const hoverImage = hoverPreview.querySelector('img');
+const hoverName = hoverPreview.querySelector('strong');
+const hoverResult = hoverPreview.querySelector('span');
+const canHover = matchMedia('(hover: hover) and (pointer: fine)');
 const honorFilters = [...document.querySelectorAll('[data-honor-filter]')];
 let currentHonorFilter = 'all';
 
@@ -35,14 +40,41 @@ function honorElement(tag, className, text) {
 
 function openCertificate(item, index) {
   const [, , asset, name, result] = item;
+  hideCertificatePreview();
   honorDialog.querySelector('h2').textContent = name[index];
   const image = honorDialog.querySelector('img');
   image.alt = name[index] + ' · ' + result[index];
   image.src = 'assets/honors/' + asset + '.webp';
+  document.querySelector('#certificate-original').href = image.src;
   honorDialog.showModal();
 }
 
+function hideCertificatePreview() {
+  hoverPreview.hidden = true;
+}
+
+function positionCertificatePreview(event) {
+  const gap = 30;
+  const edge = 10;
+  const {offsetWidth:width, offsetHeight:height} = hoverPreview;
+  const x = event.clientX + gap + width > innerWidth - edge ? event.clientX - gap - width : event.clientX + gap;
+  const y = event.clientY + gap + height > innerHeight - edge ? event.clientY - gap - height : event.clientY + gap;
+  hoverPreview.style.left = Math.max(edge, Math.min(x, innerWidth - width - edge)) + 'px';
+  hoverPreview.style.top = Math.max(edge, Math.min(y, innerHeight - height - edge)) + 'px';
+}
+
+function showCertificatePreview(event, item, index) {
+  if (!canHover.matches || event.pointerType !== 'mouse') return;
+  const [, , asset, name, result] = item;
+  hoverImage.src = 'assets/honors/' + asset + '-thumb.webp';
+  hoverName.textContent = name[index];
+  hoverResult.textContent = result[index];
+  hoverPreview.hidden = false;
+  positionCertificatePreview(event);
+}
+
 function renderHonors() {
+  hideCertificatePreview();
   const index = document.documentElement.lang === 'en' ? 1 : 0;
   const cards = honors.filter(item => currentHonorFilter === 'all' || item[1] === currentHonorFilter);
   honorGrid.replaceChildren(...cards.map(item => {
@@ -58,6 +90,11 @@ function renderHonors() {
       image.src = 'assets/honors/' + asset + '-thumb.webp';
       preview.append(image);
       preview.addEventListener('click', () => openCertificate(item, index));
+      card.addEventListener('pointerenter', event => showCertificatePreview(event, item, index));
+      card.addEventListener('pointermove', event => {
+        if (!hoverPreview.hidden) positionCertificatePreview(event);
+      });
+      card.addEventListener('pointerleave', hideCertificatePreview);
     } else {
       preview.classList.add('honor-record');
       preview.append(honorElement('span', '', result[index]));
@@ -92,5 +129,8 @@ for (const filter of honorFilters) {
 }
 honorDialog.querySelector('button').addEventListener('click', () => honorDialog.close());
 honorDialog.addEventListener('click', event => { if (event.target === honorDialog) honorDialog.close(); });
+window.addEventListener('scroll', hideCertificatePreview, {passive:true});
+window.addEventListener('resize', hideCertificatePreview);
+window.addEventListener('blur', hideCertificatePreview);
 document.addEventListener('site-language', renderHonors);
 renderHonors();

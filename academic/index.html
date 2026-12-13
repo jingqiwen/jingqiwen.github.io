@@ -5,63 +5,66 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>温景淇 · 学术主页</title>
   <meta name="description" content="温景淇的学术主页。太原工业学院电子信息工程，关注嵌入式系统、机器人与智能感知。">
-  <meta name="theme-color" content="#12101b">
+  <meta name="theme-color" content="#07101f">
   <link rel="icon" href="assets/avatar.jpg" type="image/jpeg">
-  <link rel="stylesheet" href="site.css?v=honors-video">
-  <script defer src="site.js?v=honors-video"></script>
-  <script defer src="honors.js?v=honors-video"></script>
-  <script defer src="particles.js"></script>
+  <link rel="stylesheet" href="site.css?v=about-nebula-20261214">
+  <script defer src="site.js?v=about-nebula-20261214"></script>
+  <script defer src="honors.js?v=about-nebula-20261214"></script>
+  <script defer src="notes.js"></script>
+  <script defer src="star-field.js"></script>
+  <script defer src="particles.js?v=star-core-20261214"></script>
 </head>
 <body>
+  <div class="star-field" id="star-field" aria-hidden="true"><canvas></canvas></div>
   <a class="skip" href="#about" data-en="Skip to content">跳到正文</a>
   <header class="header">
     <div class="wrap header-row">
-      <a class="brand" href="#home" aria-label="Jingqi Wen · Home"><span class="brand-glyph" aria-hidden="true">✳</span><span>Jingqi Wen</span></a>
+      <a class="brand" href="#home" aria-label="Jingqi Wen · Home">Jingqi Wen</a>
       <nav aria-label="主要导航 / Main navigation">
         <a href="#about" data-en="About">关于</a>
         <a href="#projects" data-en="Projects">项目</a>
         <a href="#awards" data-en="Honors">荣誉</a>
         <a href="#notes" data-en="Notes">笔记</a>
+        <a href="#contact" data-en="Contact">联系我</a>
       </nav>
       <button id="language" class="lang" type="button" aria-label="Switch to English">EN</button>
     </div>
   </header>
 
   <main id="home">
-    <section class="hero" aria-labelledby="profile-title">
-      <div id="particle-galaxy" aria-hidden="true"><canvas id="particle-field"></canvas></div>
-      <div class="wrap hero-wrap">
+    <section id="about" class="profile-shell" aria-labelledby="about-title">
+      <figure id="particle-galaxy" class="particle-galaxy" aria-label="交互式粒子星云背景">
+        <figcaption class="galaxy-bar">
+          <strong data-en="Particle nebula">粒子星云</strong>
+          <span class="galaxy-actions"><button type="button" id="galaxy-pause" aria-pressed="false">暂停</button><button type="button" id="galaxy-reset" data-en="Reset">复位</button></span>
+        </figcaption>
+        <canvas id="particle-field" tabindex="0" aria-label="交互式粒子星云" data-en-label="Interactive particle nebula" aria-describedby="galaxy-keys"></canvas>
+        <p class="galaxy-help"><span class="galaxy-pointer" data-en="Move to disturb · Drag to rotate · Click to scatter">移动拨动 · 拖动旋转 · 点击飞溅</span><span class="galaxy-touch" data-en="Swipe to rotate · Tap to scatter">滑动旋转 · 轻点飞溅</span></p>
+        <span id="galaxy-keys" class="sr-only"></span>
+      </figure>
+      <div class="wrap profile-wrap">
+        <h2 class="profile-heading" id="about-title" data-en="About me">关于我</h2>
         <div class="hero-content">
-          <img class="profile-avatar" src="assets/avatar.jpg" width="74" height="74" alt="温景淇的头像" data-en-alt="Jingqi Wen's avatar">
-          <p class="hero-kicker"><i aria-hidden="true"></i><span data-en="Taiyuan Institute of Technology">太原工业学院 · 电子工程系</span></p>
-          <h1 id="profile-title" data-en="Jingqi Wen">温景淇</h1>
-          <p class="hero-name" data-en="温景淇">Jingqi Wen</p>
-          <p class="hero-description" data-en="Electronic Information Engineering undergraduate. My projects cover embedded systems, robotics, and sensing.">电子信息工程本科生，项目涉及嵌入式系统、机器人与智能感知。</p>
-          <div class="hero-actions">
-            <a class="primary" href="#projects"><span data-en="Explore projects">查看项目</span><span aria-hidden="true">↘</span></a>
-            <a class="github" href="https://github.com/jingqiwen" rel="me">GitHub <span aria-hidden="true">↗</span></a>
-          </div>
+            <img class="profile-avatar" src="assets/avatar.jpg" width="74" height="74" alt="温景淇的头像" data-en-alt="Jingqi Wen's avatar">
+            <p class="hero-kicker"><i aria-hidden="true"></i><span data-en="Taiyuan Institute of Technology">太原工业学院 · 电子工程系</span></p>
+            <h1 id="profile-title" data-en="Jingqi Wen">温景淇</h1>
+            <p class="hero-name">Jingqi Wen</p>
+            <p class="hero-description" data-en="Passionate about embedded systems and artificial intelligence, focusing on the intersection of hardware and software in Electronic Information Engineering.">热爱嵌入式系统与人工智能，专注于硬件与软件结合的电子信息工程方向。</p>
+            <div class="hero-meta">
+              <span class="hero-chip"><span aria-hidden="true">🎓</span> <span data-en="Electronic Information Engineering · Undergraduate">电子信息工程 · 本科生</span></span>
+              <span class="hero-chip"><span aria-hidden="true">📍</span> <span data-en="Linfen, Shanxi, China">中国 · 山西临汾</span></span>
+            </div>
+            <div class="hero-clock"><span id="clock-date"></span><time id="clock-time"></time></div>
+            <div class="hero-actions">
+              <a class="primary" href="#projects"><span data-en="Explore projects">查看项目</span><span aria-hidden="true">↘</span></a>
+              <a class="github" href="https://github.com/jingqiwen" rel="me">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
         </div>
-        <button type="button" class="motion" id="galaxy-reset" aria-label="复位星云" title="复位星云" data-en-label="Reset galaxy">↺</button>
-        <span id="galaxy-keys" hidden></span>
-        <button type="button" class="motion" id="galaxy-pause" aria-label="暂停粒子动画" aria-pressed="false">
-          <svg class="pause-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
-          <svg class="play-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 12 7-12 7z"/></svg>
-        </button>
-      </div>
-    </section>
-
-    <section id="about" class="about band">
-      <div class="wrap about-layout">
-        <div><p class="eyebrow" data-en="Profile">ABOUT</p><h2 data-en="About me">关于我</h2></div>
-        <div class="about-copy">
-          <p data-en="I study Electronic Information Engineering at Taiyuan Institute of Technology. My project work includes microcontroller development, PCB design, mobile robot control, and sensor data acquisition.">我就读于太原工业学院电子信息工程专业，项目实践涉及单片机开发、PCB 设计、移动机器人控制和传感器数据采集。</p>
-          <dl class="focus">
-            <div><dt data-en="Embedded systems">嵌入式系统</dt><dd>STM32 · CH32V · PCB</dd></div>
-            <div><dt data-en="Robotics">机器人与控制</dt><dd data-en="Motor control · Prototyping">电机控制 · 机电集成</dd></div>
-            <div><dt data-en="Sensing">智能感知</dt><dd data-en="Machine vision · Sensor networks">机器视觉 · 多传感器采集</dd></div>
-          </dl>
-        </div>
+        <dl class="focus profile-focus">
+          <div><dt data-en="Embedded systems">嵌入式系统</dt><dd>STM32 · CH32V · PCB</dd></div>
+          <div><dt data-en="Robotics and control">机器人与控制</dt><dd data-en="Motor control · Mechatronics">电机控制 · 机电集成</dd></div>
+          <div><dt data-en="Intelligent sensing">智能感知</dt><dd data-en="Machine vision · Sensor networks">机器视觉 · 多传感器采集</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -92,9 +95,15 @@
     </section>
 
     <section id="awards" class="awards" aria-labelledby="honor-title">
-      <div class="honor-gallery band">
+      <div class="band honor-history">
+        <div class="wrap split">
+          <div class="section-head"><p class="eyebrow">HONORS &amp; PATENT</p><h2 id="honor-title" data-en="Honors and patent">荣誉与专利</h2><a class="section-link" href="#certificates" data-en="View certificates ↓">查看证书 ↓</a></div>
+          <div id="honor-timeline" class="timeline" aria-label="荣誉年表" data-en-label="Honors timeline"></div>
+        </div>
+      </div>
+      <div id="certificates" class="honor-gallery band">
         <div class="wrap">
-          <div class="section-head"><p class="eyebrow">HONORS &amp; PATENT</p><h2 id="honor-title" data-en="Honors and patent">荣誉与专利</h2></div>
+          <div class="section-head"><h2 data-en="Certificates">荣誉证书</h2></div>
           <div class="honor-filters" role="group" aria-label="筛选荣誉" data-en-label="Filter honors">
             <button type="button" data-honor-filter="all" aria-pressed="true" data-en="All">全部</button>
             <button type="button" data-honor-filter="national" aria-pressed="false" data-en="National">国家级</button>
@@ -105,21 +114,30 @@
           <div id="honor-grid" class="honor-grid"></div>
         </div>
       </div>
-      <div class="band">
-        <div class="wrap split">
-          <div class="section-head"><p class="eyebrow">TIMELINE</p><h2 data-en="Honors timeline">荣誉年表</h2></div>
-          <div id="honor-timeline" class="timeline"></div>
-        </div>
-      </div>
     </section>
 
     <section id="notes" class="notes band">
-      <div class="wrap split">
+      <div class="wrap">
         <div class="section-head"><p class="eyebrow">LAB NOTES</p><h2 data-en="Lab notes">实验笔记</h2></div>
-        <div class="note-list">
-          <details><summary><span data-en="An interactive way to learn complex functions">用交互练习理解复变函数</span><span class="chevron" aria-hidden="true">⌄</span></summary><p data-en="In an open laboratory course, I turned Laurent series, singularities, and analyticity into small exercises. For singularities, the program generates functions with removable singularities, poles, or essential singularities, then asks the learner to classify them.">在开放性实验中，我把洛朗级数、孤立奇点分类和解析性判定做成了交互练习。以奇点分类为例，程序随机生成含可去奇点、极点或本性奇点的函数，让学习者判断其类型。</p></details>
-          <details><summary><span data-en="From soil probes to remote readings">从双探针采样到远程读数</span><span class="chevron" aria-hidden="true">⌄</span></summary><p data-en="A pilot probe opens a path and checks for resistance before the sensing probe reaches the sample depth. The controller combines soil and environmental readings and sends them to OneNet for remote monitoring.">先导探针先预打孔并检测阻力，检测探针随后下探取样。控制端汇总土壤和环境两路读数，经 OneNet 上传，供远程监测。</p></details>
+        <div class="note-tools">
+          <label><span data-en="Search notes">搜索笔记</span><input id="note-search" type="search"></label>
+          <label><span data-en="Topic">分类</span><select id="note-category"></select></label>
         </div>
+        <div id="note-grid" class="note-grid"></div>
+        <p id="note-empty" class="note-empty" role="status" hidden data-en="No matching notes.">没有符合条件的笔记。</p>
+      </div>
+    </section>
+
+    <section id="contact" class="contact band">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">CONTACT</p><h2 data-en="Contact me">联系我</h2></div>
+        <div class="contact-grid">
+          <a class="contact-card" href="mailto:2175414607@qq.com"><span data-en="Email">邮箱</span><strong>2175414607@qq.com</strong><span aria-hidden="true">↗</span></a>
+          <a class="contact-card" href="https://github.com/jingqiwen" rel="me"><span>GitHub</span><strong>jingqiwen</strong><span aria-hidden="true">↗</span></a>
+          <button type="button" class="contact-card" id="copy-qq" aria-label="复制 QQ 号" data-en-label="Copy QQ number"><span>QQ</span><strong>2175414607</strong><span data-en="Copy">复制</span></button>
+          <a class="contact-card" href="https://space.bilibili.com/34866937" rel="me"><span data-en="Bilibili">哔哩哔哩</span><strong>34866937</strong><span aria-hidden="true">↗</span></a>
+        </div>
+        <p id="contact-status" class="contact-status" role="status"></p>
       </div>
     </section>
   </main>
@@ -133,7 +151,7 @@
       <div id="dialog-media"></div>
       <div id="dialog-playback" class="playback-bar" hidden>
         <p id="dialog-status" role="status"></p>
-        <div><button id="dialog-retry" type="button" data-en="Retry playback">重试播放</button><a id="dialog-direct" target="_blank" rel="noopener" data-en="Open full MP4 ↗">打开完整 MP4 ↗</a></div>
+        <div><button id="dialog-quality" type="button">切换流畅版</button><button id="dialog-retry" type="button" data-en="Retry playback">重试播放</button><a id="dialog-direct" target="_blank" rel="noopener" data-en="Open high-quality MP4 ↗">打开高清 MP4 ↗</a></div>
       </div>
       <div id="dialog-playlist" class="playlist" hidden></div>
     </div>
@@ -143,8 +161,10 @@
       <button class="dialog-close" type="button" aria-label="关闭证书" data-en-label="Close certificate" autofocus>×</button>
       <h2 id="certificate-title"></h2>
       <img alt="">
+      <a class="section-link" id="certificate-original" target="_blank" rel="noopener" data-en="Open full-size image ↗">打开完整原图 ↗</a>
     </div>
   </dialog>
+  <div class="honor-hover" id="honor-hover" aria-hidden="true" hidden><img alt=""><strong></strong><span></span></div>
   <span class="earth-cursor" aria-hidden="true"><span>🌍</span></span>
 </body>
 </html>

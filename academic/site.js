@@ -5,17 +5,16 @@ const projects = {
     zh: ['Pingpong Master', '这套乒乓球训练系统由移动发球、视觉捡球和缺陷分拣三部分组成。视频展示移动样机在实验室地面进行捡球测试。'],
     en: ['Pingpong Master', 'The training system combines mobile serving, vision-guided collection, and quality sorting. The clip shows the mobile prototype collecting balls during a lab test.'],
     image: 'pong-demo.jpg', clips: [
-      ['pong-01', '项目介绍', 'Project introduction'], ['pong-02', '收球模块动画', 'Collection animation'],
+      ['pong-full', '项目完整演示', 'Full project demonstration'], ['pong-02', '收球模块动画', 'Collection animation'],
       ['pong-03', '发球模块动画', 'Serving animation'], ['pong-04', '分拣识别测试', 'Sorting recognition test'],
       ['pong-05', '移动样机测试', 'Mobile prototype test'], ['pong-06', '视觉识别测试', 'Vision test'],
-      ['pong-07', '机构动画', 'Mechanism animation'], ['pong-08', '项目演示', 'Project demonstration'],
-      ['pong-competition', '挑战杯参赛视频', 'Challenge Cup entry']
+      ['pong-07', '机构动画', 'Mechanism animation']
     ]
   },
   soil: {
     zh: ['土壤墒情检测智能车', 'SQ-GX001 采用履带底盘、双探针和 STM32 控制器，采集土壤温湿度、pH、电导率等数据，并通过 OneNet 上传。视频展示不同地面上的样机测试。'],
     en: ['Soil Sensing Rover', 'SQ-GX001 combines a tracked chassis, two probes, and an STM32 controller. It measures soil temperature, moisture, pH, and conductivity and sends readings to OneNet. The clip shows prototype tests on different surfaces.'],
-    image: 'soil-robot.jpg', clips: [['soil-field', '户外测试', 'Outdoor testing'], ['soil-demo', '样机完整演示', 'Full prototype demonstration']]
+    image: 'soil-robot.jpg', clips: [['soil-field', '户外测试', 'Outdoor testing']]
   },
   underwater: {
     zh: ['藤壶清理机器人', '团队为船体附着物清理设计了水下作业机器人，将推进、吸附、清理和控制模块集成到同一平台。图为项目资料中的三维模型。'],
@@ -52,6 +51,7 @@ const playback = document.querySelector('#dialog-playback');
 const playbackStatus = document.querySelector('#dialog-status');
 const directVideo = document.querySelector('#dialog-direct');
 const retryVideo = document.querySelector('#dialog-retry');
+const qualityButton = document.querySelector('#dialog-quality');
 const textBindings = [];
 for (const [selector, attribute, key] of [
   ['[data-en]', 'textContent', 'en'],
@@ -84,6 +84,35 @@ languageButton.addEventListener('click', () => {
   try { localStorage.setItem('jingqi-home-language', language); } catch { /* Local-file settings may be disabled. */ }
 });
 
+const clockDate = document.querySelector('#clock-date');
+const clockTime = document.querySelector('#clock-time');
+const clockFormats = {
+  zh: new Intl.DateTimeFormat('zh-CN', {timeZone:'Asia/Shanghai',year:'numeric',month:'long',day:'numeric',weekday:'long'}),
+  en: new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Shanghai',year:'numeric',month:'long',day:'numeric',weekday:'short'}),
+  time: new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Shanghai',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})
+};
+function updateClock() {
+  const now = new Date();
+  clockDate.textContent = clockFormats[language].format(now);
+  clockTime.textContent = clockFormats.time.format(now);
+  clockTime.dateTime = now.toISOString();
+}
+updateClock();
+setInterval(updateClock, 1000);
+document.addEventListener('site-language', updateClock);
+
+const qqButton = document.querySelector('#copy-qq');
+qqButton.addEventListener('click', async () => {
+  const number = qqButton.querySelector('strong').textContent;
+  const status = document.querySelector('#contact-status');
+  try {
+    await navigator.clipboard.writeText(number);
+    status.textContent = language === 'en' ? 'QQ number copied.' : 'QQ 号已复制。';
+  } catch {
+    status.textContent = language === 'en' ? 'Select and copy the QQ number.' : '可选中上面的 QQ 号手动复制。';
+  }
+});
+
 for (const button of document.querySelectorAll('[data-open]')) {
   button.addEventListener('click', () => {
     const project = projects[button.dataset.open];
@@ -104,7 +133,10 @@ for (const button of document.querySelectorAll('[data-open]')) {
         ['视频加载中…', '视频加载较慢，可重试或直接打开完整 MP4。', '视频播放失败，可重试或直接打开完整 MP4。'];
       let selected = -1;
       let timer;
-      let usingMp4 = false;
+      const supportsSmooth = Boolean(media.canPlayType('video/webm'));
+      const supportsHD = Boolean(media.canPlayType('video/mp4'));
+      let quality = supportsHD ? 'hd' : 'smooth';
+      let fallbackUsed = false;
       function showLoading() {
         clearTimeout(timer);
         playbackStatus.textContent = messages[0];
@@ -119,6 +151,26 @@ for (const button of document.querySelectorAll('[data-open]')) {
           if (error.name === 'NotAllowedError') clearStatus();
         });
       }
+      function updateQualityLabel() {
+        qualityButton.textContent = quality === 'hd'
+          ? (language === 'en' ? 'Switch to smooth playback' : '切换流畅版')
+          : (language === 'en' ? 'Switch to HD' : '切换高清版');
+      }
+      document.addEventListener('site-language', updateQualityLabel);
+      function loadVideo(play, resumeAt = 0) {
+        const source = 'assets/full/' + project.clips[selected][0];
+        const next = source + (quality === 'hd' ? '.mp4' : '.webm');
+        if (resumeAt > 0) {
+          media.addEventListener('loadedmetadata', () => {
+            if (media.currentSrc === new URL(next, document.baseURI).href) media.currentTime = Math.min(resumeAt, media.duration);
+          }, {once: true});
+        }
+        media.src = next;
+        qualityButton.hidden = !(supportsSmooth && supportsHD);
+        updateQualityLabel();
+        showLoading();
+        if (play) playSelected();
+      }
       function showClip(index, play = false, reload = false) {
         if (index === selected && !reload) {
           if (play) playSelected();
@@ -126,31 +178,39 @@ for (const button of document.querySelectorAll('[data-open]')) {
         }
         selected = index;
         const clip = project.clips[index];
-        const source = 'assets/full/' + clip[0];
-        directVideo.href = source + '.mp4';
-        usingMp4 = !media.canPlayType('video/webm; codecs="vp9,opus"');
-        media.src = usingMp4 ? source + '.mp4' : source + '.webm';
+        directVideo.href = 'assets/full/' + clip[0] + '.mp4';
         media.setAttribute('aria-label', clip[language === 'en' ? 2 : 1]);
         [...playlist.children].forEach((control, i) => control.setAttribute('aria-pressed', String(i === index)));
-        showLoading();
-        if (play) playSelected();
+        fallbackUsed = false;
+        loadVideo(play);
       }
       media.addEventListener('loadeddata', clearStatus);
       media.addEventListener('playing', clearStatus);
       media.addEventListener('waiting', showLoading);
       media.addEventListener('error', () => {
-        if (!usingMp4) {
-          usingMp4 = true;
-          media.src = directVideo.href;
-          showLoading();
-          playSelected();
+        if (!fallbackUsed && supportsHD && supportsSmooth) {
+          fallbackUsed = true;
+          quality = quality === 'hd' ? 'smooth' : 'hd';
+          loadVideo(true, media.currentTime);
           return;
         }
         clearTimeout(timer);
         playbackStatus.textContent = messages[2];
       });
       retryVideo.onclick = () => showClip(selected, true, true);
-      dialog.addEventListener('close', () => { clearTimeout(timer); retryVideo.onclick = null; }, {once:true});
+      qualityButton.onclick = () => {
+        const position = media.currentTime;
+        const keepPlaying = !media.paused;
+        quality = quality === 'hd' ? 'smooth' : 'hd';
+        fallbackUsed = false;
+        loadVideo(keepPlaying, position);
+      };
+      dialog.addEventListener('close', () => {
+        clearTimeout(timer);
+        retryVideo.onclick = null;
+        qualityButton.onclick = null;
+        document.removeEventListener('site-language', updateQualityLabel);
+      }, {once:true});
       for (const [index, clip] of project.clips.entries()) {
         const control = document.createElement('button');
         control.type = 'button';
@@ -174,10 +234,17 @@ dialog.addEventListener('close', () => { dialogMedia.replaceChildren(); playlist
 
 const earth = document.querySelector('.earth-cursor');
 const finePointer = matchMedia('(hover:hover) and (pointer:fine)');
-function hideEarth() { document.body.classList.remove('earth-active'); }
+window.heroMouse = {active:false,x:0,y:0};
+function hideEarth() {
+  document.body.classList.remove('earth-active');
+  window.heroMouse.active = false;
+}
 window.addEventListener('pointermove', event => {
   if (!finePointer.matches || event.pointerType !== 'mouse' || event.target.closest('dialog, video')) return hideEarth();
-  earth.style.transform = 'translate(' + (event.clientX - 16) + 'px,' + (event.clientY - 16) + 'px)';
+  window.heroMouse.active = true;
+  window.heroMouse.x = 2 * event.clientX / window.innerWidth - 1;
+  window.heroMouse.y = 2 * event.clientY / window.innerHeight - 1;
+  earth.style.transform = 'translate(' + event.clientX + 'px,' + event.clientY + 'px) translate(-50%,-50%)';
   earth.classList.toggle('is-hover', Boolean(event.target.closest('a,button,summary')));
   document.body.classList.add('earth-active');
 }, {passive:true});
