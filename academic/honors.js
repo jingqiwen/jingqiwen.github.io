@@ -13,9 +13,8 @@ const honors = [
   ['2026', 'regional', 'smart-equipment', ['中国大学生智能装备创新设计大赛', 'China College Student Intelligent Equipment Innovation Design Competition'], ['区域赛三等奖', 'Regional Third Prize'], ['自动化土壤墒情检测智能车', 'Automated Soil Sensing Rover']],
   ['2024', 'regional', 'smart-car', ['第十九届全国大学生智能汽车竞赛', '19th National University Smart Car Competition'], ['山西室外智能驾驶挑战赛三等奖', 'Third Prize, Shanxi Outdoor Autonomous Driving Challenge']],
   ['2025', 'campus', 'science-communication', ['太原工业学院第二届「青春派，科普达人」短视频大赛', 'Taiyuan Institute of Technology · 2nd Science Communication Short Video Contest'], ['校级一等奖', 'University First Prize']],
-  ['2025', 'campus', '', ['大学生嵌入式比赛', 'College Student Embedded Systems Competition'], ['校级二等奖', 'University Second Prize']],
-  ['2025', 'campus', '', ['第十五届节能减排社会实践与科技竞赛', '15th Energy Conservation and Emission Reduction Competition'], ['校级二等奖', 'University Second Prize']],
-  ['2025', 'campus', '', ['第十六届节能减排社会实践与科技竞赛', '16th Energy Conservation and Emission Reduction Competition'], ['校级三等奖', 'University Third Prize']],
+  ['2025', 'campus', 'energy-15', ['第十五届节能减排社会实践与科技竞赛', '15th Energy Conservation and Emission Reduction Competition'], ['校级二等奖', 'University Second Prize'], ['基于太阳能光热转换原理制太阳能热水器装置', 'Solar Water Heater Based on Solar Photothermal Conversion']],
+  ['2026', 'campus', 'energy-16', ['第十六届节能减排社会实践与科技竞赛', '16th Energy Conservation and Emission Reduction Competition'], ['校级三等奖', 'University Third Prize'], ['自动化土壤墒情检测智能车', 'Automated Soil Sensing Rover']],
   ['2026', 'other', '', ['大学生创新创业训练计划', 'Undergraduate Innovation and Entrepreneurship Training Program'], ['学校拟推荐省级', 'Recommended by the university for provincial consideration'], ['自动化土壤墒情检测智能车 · 项目负责人', 'Automated Soil Sensing Rover · Project Lead']],
   ['2026', 'other', '', ['一种带车载探针机构的土壤检测车', 'Soil testing vehicle with an onboard probe mechanism'], ['专利申请已受理', 'Patent application accepted for processing']]
 ];
@@ -46,6 +45,7 @@ function openCertificate(item, index) {
   image.alt = name[index] + ' · ' + result[index];
   image.src = 'assets/honors/' + asset + '.webp';
   document.querySelector('#certificate-original').href = image.src;
+  document.querySelector('#certificate-pdfs').hidden = asset !== 'smart-car';
   honorDialog.showModal();
 }
 

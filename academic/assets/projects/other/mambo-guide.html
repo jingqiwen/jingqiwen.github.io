@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>曼波机器狗系统组成与物料</title>
+  <style>html{color-scheme:light}body{margin:0;background:#f2f6fb;color:#14263e;font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif}
+.wrap{max-width:880px;margin:50px auto;padding:40px;background:white;border:1px solid #dae4ee;border-radius:20px;box-shadow:0 18px 52px #18304b12}
+h1{font-size:34px;line-height:1.25;margin-top:10px}h2{font-size:21px;margin-top:29px;color:#152e4b}
+p,li{color:#4b6078}li+li{margin-top:6px}a{color:#1466ac;text-underline-offset:3px}
+.sources{display:block;margin-top:30px;color:#52667e;font-size:.85em}aside{padding:12px 15px;background:#eff6fc;border-left:3px solid #63b8e8;border-radius:6px;color:#3a506a}
+figure{margin:20px 0}figure img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid #d1dce9}figcaption{font-size:.83em;color:#566c83;margin-top:5px}
+table{border-collapse:collapse;width:100%;margin:15px 0 20px}tr:nth-child(even){background:#f6f9fc}th,td{border-bottom:1px solid #dbe5f0;padding:8px 11px;text-align:left;vertical-align:top}
+th{background:#e9f2fc}code{background:#eff4f9;color:#294969;padding:1px 4px;border-radius:4px} @media(max-width:620px){.wrap{margin:14px;padding:22px;border-radius:13px}h1{font-size:27px}th,td{padding:6px}body{font-size:15px}}</style>
+</head>
+<body><main class="wrap">
+  <p>四足机器人与嵌入式控制</p>
+  <h1>曼波机器狗系统组成与物料</h1>
+
+  <p>项目资料覆盖 STM32 控制固件、蓝牙手机端、语音模块、PCB 和可 3D 打印的结构件。</p>
+  <h2>控制与交互</h2>
+  <p>主程序初始化舵机、OLED、语音与蓝牙串口，以及红外和超声波检测。手机端和语音识别模块通过不同串口传入命令，由固件切换前进、转弯、待机或展示动作。语音合成模块通过另一路串口输出反馈。</p>
+  <h2>模块及对应资料</h2>
+  <table>
+    <thead><tr><th scope="col">模块</th><th scope="col">组成与文件</th></tr></thead>
+    <tbody>
+      <tr><td>控制与显示</td><td>STM32F10x 工程、OLED、舵机驱动、动作模式</td></tr>
+      <tr><td>传感与交互</td><td>蓝牙串口、语音识别与合成、超声波、红外</td></tr>
+      <tr><td>电路与装配</td><td>PCB 工程、制板 Gerber、2.54 mm 排针排母、机身和腿部结构件</td></tr>
+      <tr><td>软件与工具</td><td>Keil 工程、安卓控制端工程、天问 Block 语音项目</td></tr>
+    </tbody>
+  </table>
+  <h2>工程文件</h2>
+  <ul>
+    <li><a href="mambo-firmware.zip" download>STM32 控制程序与 Keil 工程</a></li>
+    <li><a href="mambo-pcb.epro" download>PCB 与原理图工程</a></li>
+    <li><a href="mambo-gerber.zip" download>PCB 制板层与钻孔文件</a></li>
+    <li><a href="mambo-appinventor.aia" download>安卓控制端 App Inventor 源工程</a></li>
+  </ul>
+  <h2>结构模型</h2>
+  <figure><a href="mambo-cover.webp"><img src="mambo-cover.webp" alt="根据机身与圆形腿两个原始 STL 文件绘制的模型视图"></a><figcaption>机身与圆形腿零件的 CAD 视图。</figcaption></figure>
+  <ul>
+    <li><a href="mambo-body.stl" download>机身 STL</a></li>
+    <li><a href="mambo-leg.stl" download>圆形腿 STL</a></li>
+  </ul>
+
+  <p class="sources">资料依据项目的 STM32 工程、物料清单、PCB 目录和 3D 模型。</p>
+</main></body>
+</html>

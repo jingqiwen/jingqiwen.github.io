@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>碳化硅外延层厚度的确定</title>
+  <style>html{color-scheme:light}body{margin:0;background:#f2f6fb;color:#14263e;font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif}
+.wrap{max-width:880px;margin:50px auto;padding:40px;background:white;border:1px solid #dae4ee;border-radius:20px;box-shadow:0 18px 52px #18304b12}
+h1{font-size:34px;line-height:1.25;margin-top:10px}h2{font-size:21px;margin-top:29px;color:#152e4b}
+p,li{color:#4b6078}li+li{margin-top:6px}a{color:#1466ac;text-underline-offset:3px}
+.sources{display:block;margin-top:30px;color:#52667e;font-size:.85em}aside{padding:12px 15px;background:#eff6fc;border-left:3px solid #63b8e8;border-radius:6px;color:#3a506a}
+figure{margin:20px 0}figure img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid #d1dce9}figcaption{font-size:.83em;color:#566c83;margin-top:5px}
+table{border-collapse:collapse;width:100%;margin:15px 0 20px}tr:nth-child(even){background:#f6f9fc}th,td{border-bottom:1px solid #dbe5f0;padding:8px 11px;text-align:left;vertical-align:top}
+th{background:#e9f2fc}code{background:#eff4f9;color:#294969;padding:1px 4px;border-radius:4px} @media(max-width:620px){.wrap{margin:14px;padding:22px;border-radius:13px}h1{font-size:27px}th,td{padding:6px}body{font-size:15px}}</style>
+</head>
+<body><main class="wrap">
+  <p>2025 年全国大学生数学建模竞赛 B 题</p>
+  <h1>碳化硅外延层厚度的确定</h1>
+
+  <p>从红外反射干涉谱反推外延层厚度。项目用双光束模型近似基本干涉，再研究多次反射对反射谱形状与厚度估计的影响。</p>
+  <h2>双光束模型</h2>
+  <p>光在外延层表面与外延层和衬底的交界处反射。近法向入射下，若把折射率近似为常量 <i>n</i>，一次往返的光程差约为 <code>2nd</code>。相邻同类的干涉峰在波数域中的间隔记为 Δν，可用 <code>d ≈ 1 / (2nΔν)</code> 做初始估计；换算时需保持厚度与波数的单位一致。</p>
+  <h2>多光束反射仿真</h2>
+  <p>MATLAB 脚本对给定的膜厚和折射率计算合成反射谱，再比较双光束模型与多光束模型的曲线形状。脚本用反射率残差平方和作为拟合目标，并绘制反射率随厚度和波长变化的曲面及等高线。</p>
+  <figure><a href="modeling-comparison.webp"><img src="modeling-comparison.webp" alt="论文中的四组双光束与多光束模型反射谱仿真"></a><figcaption>论文插图。四组曲线由预设厚度生成，用于比较模型。</figcaption></figure>
+  <aside>这里展示的是建模过程与仿真。用于处理实测谱时，折射率、入射角及峰位选取都会影响结果。常折射率近似和拟合初值是需要检查的两个假设。</aside>
+  <h2>图表和代码</h2>
+  <ul>
+    <li><a href="modeling-reflectance.webp">查看原始反射率仿真图</a></li>
+    <li><a href="modeling-simulation.m" download>下载 MATLAB 仿真脚本</a></li>
+  </ul>
+
+  <p class="sources">资料依据参赛论文《碳化硅外延层厚度的确定》和随附的 MATLAB 脚本 dmdm.m 整理。</p>
+</main></body>
+</html>

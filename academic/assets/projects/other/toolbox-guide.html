@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小温工具箱功能与架构</title>
+  <style>html{color-scheme:light}body{margin:0;background:#f2f6fb;color:#14263e;font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif}
+.wrap{max-width:880px;margin:50px auto;padding:40px;background:white;border:1px solid #dae4ee;border-radius:20px;box-shadow:0 18px 52px #18304b12}
+h1{font-size:34px;line-height:1.25;margin-top:10px}h2{font-size:21px;margin-top:29px;color:#152e4b}
+p,li{color:#4b6078}li+li{margin-top:6px}a{color:#1466ac;text-underline-offset:3px}
+.sources{display:block;margin-top:30px;color:#52667e;font-size:.85em}aside{padding:12px 15px;background:#eff6fc;border-left:3px solid #63b8e8;border-radius:6px;color:#3a506a}
+figure{margin:20px 0}figure img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid #d1dce9}figcaption{font-size:.83em;color:#566c83;margin-top:5px}
+table{border-collapse:collapse;width:100%;margin:15px 0 20px}tr:nth-child(even){background:#f6f9fc}th,td{border-bottom:1px solid #dbe5f0;padding:8px 11px;text-align:left;vertical-align:top}
+th{background:#e9f2fc}code{background:#eff4f9;color:#294969;padding:1px 4px;border-radius:4px} @media(max-width:620px){.wrap{margin:14px;padding:22px;border-radius:13px}h1{font-size:27px}th,td{padding:6px}body{font-size:15px}}</style>
+</head>
+<body><main class="wrap">
+  <p>Android 应用 | v0.13.1</p>
+  <h1>小温工具箱功能与架构</h1>
+
+  <p>小温工具箱将常用计算、绘图、学习和媒体操作集中在一个 Android 应用中。首页提供搜索、分类、收藏与最近使用。</p>
+  <h2>工具一览</h2>
+  <table>
+    <thead><tr><th scope="col">类别</th><th scope="col">工具举例</th></tr></thead>
+    <tbody>
+      <tr><td>随机工具</td><td>随机数、点名器、转盘、多面骰子</td></tr>
+      <tr><td>计算与转换</td><td>科学计算、矩阵与方程、单位与进制转换</td></tr>
+      <tr><td>函数绘图</td><td>显式与隐式函数、极坐标、参数曲线、三维曲面</td></tr>
+      <tr><td>文本与媒体</td><td>图片取色、图像裁剪、PDF 转图、视频抽帧、文本去重</td></tr>
+      <tr><td>学习与实用工具</td><td>公式查询与收藏、背单词、备忘录、指南针</td></tr>
+    </tbody>
+  </table>
+  <h2>应用架构</h2>
+  <p>Kotlin 和 Jetpack Compose 构建各工具界面。工具通过统一注册表接入首页与搜索，设置与使用记录保存在设备本地。词义例句补充和检查更新是可选的联网功能。</p>
+  <h2>获取</h2>
+  <p>安装环境为 Android 8.0（API 26）及以上。参见 <a href="https://github.com/jingqiwen/xiaowen-toolbox">项目源码与 README</a> 和 <a href="https://github.com/jingqiwen/xiaowen-toolbox/releases/tag/v0.13.1">v0.13.1 发布页</a>。</p>
+
+  <p class="sources">资料依据项目 README、Android 构建配置和应用资源。封面使用项目的计算器启动图标。</p>
+</main></body>
+</html>

@@ -4,12 +4,11 @@
   const figure = document.getElementById("particle-galaxy");
   if (!figure) return;
 
+  const interactionSurface = figure.closest(".profile-shell");
   const canvas = figure.querySelector("canvas");
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  const pauseButton = document.getElementById("galaxy-pause");
-  const resetButton = document.getElementById("galaxy-reset");
   const keyboardHelp = document.getElementById("galaxy-keys");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const tau = Math.PI * 2;
@@ -28,7 +27,6 @@
   let tilt = initialTilt;
   let turn = initialTurn;
   let spin = 0;
-  let paused = false;
   let inView = true;
   let frameId = 0;
   let lastFrame = null;
@@ -157,6 +155,19 @@
     ctx.arc(cx, cy, 2.2, 0, tau);
     ctx.fillStyle = "rgba(255, 255, 242, .96)";
     ctx.fill();
+
+    if (burst) {
+      const intensity = 1 - burstAge / 740;
+      for (const spark of burst.sparks) {
+        const distance = 5 + rippleRadius * spark.speed;
+        const x = burst.x + Math.cos(spark.angle) * distance;
+        const y = burst.y + Math.sin(spark.angle) * distance;
+        ctx.globalAlpha = spark.opacity * intensity ** 2;
+        ctx.fillStyle = spark.color;
+        ctx.fillRect(x, y, spark.size, spark.size);
+      }
+      ctx.globalAlpha = 1;
+    }
   }
 
   function scheduleDraw() {
@@ -165,7 +176,7 @@
 
   function render(time) {
     frameId = 0;
-    const autoRotate = !paused && !reducedMotion.matches;
+    const autoRotate = !reducedMotion.matches;
     if (autoRotate && lastFrame !== null) spin += Math.min(time - lastFrame, 34) * 0.00015;
     lastFrame = autoRotate ? time : null;
 
@@ -188,12 +199,11 @@
   }
 
   function updateMotionPreference() {
-    pauseButton.hidden = reducedMotion.matches;
+    const english = document.documentElement.lang === "en";
     keyboardHelp.textContent = reducedMotion.matches
-      ? "方向键旋转，Home 键复位。"
-      : "方向键旋转，空格键触发粒子飞溅，Home 键复位。";
+      ? (english ? "Use arrow keys to rotate and Home to reset." : "方向键旋转，Home 键复位。")
+      : (english ? "Use arrow keys to rotate, Space to scatter, and Home to reset." : "方向键旋转，空格键触发粒子飞溅，Home 键复位。");
     if (reducedMotion.matches) burst = null;
-    labelPause();
     scheduleDraw();
   }
 
@@ -208,7 +218,14 @@
 
   function splash(x, y) {
     if (reducedMotion.matches) return;
-    burst = { x, y, started: performance.now() };
+    const sparks = Array.from({ length: 26 }, (_, index) => ({
+      angle: (index + Math.random()) * tau / 26,
+      speed: 0.3 + Math.random() * 0.6,
+      opacity: 0.5 + Math.random() * 0.5,
+      size: 1 + Math.random() * 1.7,
+      color: palette[index % palette.length]
+    }));
+    burst = { x, y, sparks, started: performance.now() };
     scheduleDraw();
   }
 
@@ -223,15 +240,15 @@
     return { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
   }
 
-  canvas.addEventListener("pointerdown", (event) => {
+  interactionSurface.addEventListener("pointerdown", (event) => {
     if (!event.isPrimary || event.button !== 0) return;
     const { x, y } = point(event);
     drag = { id: event.pointerId, x, y, moved: false };
     pointer = null;
-    canvas.setPointerCapture(event.pointerId);
+    event.target.setPointerCapture(event.pointerId);
   });
 
-  canvas.addEventListener("pointermove", (event) => {
+  interactionSurface.addEventListener("pointermove", (event) => {
     if (!event.isPrimary) return;
     const { x, y } = point(event);
     if (drag?.id === event.pointerId) {
@@ -248,7 +265,7 @@
     }
   });
 
-  canvas.addEventListener("pointerup", (event) => {
+  interactionSurface.addEventListener("pointerup", (event) => {
     if (drag?.id !== event.pointerId) return;
     if (!drag.moved) {
       const { x, y } = point(event);
@@ -257,8 +274,10 @@
     drag = null;
   });
 
-  canvas.addEventListener("lostpointercapture", () => { drag = null; });
-  canvas.addEventListener("pointerleave", () => {
+  interactionSurface.addEventListener("lostpointercapture", (event) => {
+    if (drag?.id === event.pointerId) drag = null;
+  });
+  interactionSurface.addEventListener("pointerleave", () => {
     pointer = null;
     scheduleDraw();
   });
@@ -272,30 +291,6 @@
     else return;
     event.preventDefault();
   });
-
-  pauseButton.addEventListener("click", () => {
-    paused = !paused;
-    lastFrame = null;
-    pauseButton.setAttribute("aria-pressed", String(paused));
-    labelPause();
-    scheduleDraw();
-  });
-  function labelPause() {
-    const en = document.documentElement.lang === 'en';
-    const label = en ? (paused ? 'Play galaxy' : 'Pause galaxy') : (paused ? '播放星云' : '暂停星云');
-    pauseButton.textContent = en ? (paused ? 'Play' : 'Pause') : (paused ? '播放' : '暂停');
-    pauseButton.setAttribute('aria-label', label);
-    pauseButton.title = label;
-    if (en) keyboardHelp.textContent = reducedMotion.matches
-      ? 'Use the arrow keys to rotate and Home to reset.'
-      : 'Use the arrow keys to rotate, Space to scatter, and Home to reset.';
-    else keyboardHelp.textContent = reducedMotion.matches
-      ? '方向键旋转，Home 键复位。'
-      : '方向键旋转，空格键触发粒子飞溅，Home 键复位。';
-  }
-  document.addEventListener('site-language', labelPause);
-  labelPause();
-  resetButton.addEventListener("click", resetView);
 
   figure.hidden = false;
   resize();
@@ -311,4 +306,5 @@
   }
   document.addEventListener("visibilitychange", updateVisibility);
   reducedMotion.addEventListener("change", updateMotionPreference);
+  document.addEventListener("site-language", updateMotionPreference);
 })();

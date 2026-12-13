@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>林妄者场景与编辑器</title>
+  <style>html{color-scheme:light}body{margin:0;background:#f2f6fb;color:#14263e;font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif}
+.wrap{max-width:880px;margin:50px auto;padding:40px;background:white;border:1px solid #dae4ee;border-radius:20px;box-shadow:0 18px 52px #18304b12}
+h1{font-size:34px;line-height:1.25;margin-top:10px}h2{font-size:21px;margin-top:29px;color:#152e4b}
+p,li{color:#4b6078}li+li{margin-top:6px}a{color:#1466ac;text-underline-offset:3px}
+.sources{display:block;margin-top:30px;color:#52667e;font-size:.85em}aside{padding:12px 15px;background:#eff6fc;border-left:3px solid #63b8e8;border-radius:6px;color:#3a506a}
+figure{margin:20px 0}figure img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid #d1dce9}figcaption{font-size:.83em;color:#566c83;margin-top:5px}
+table{border-collapse:collapse;width:100%;margin:15px 0 20px}tr:nth-child(even){background:#f6f9fc}th,td{border-bottom:1px solid #dbe5f0;padding:8px 11px;text-align:left;vertical-align:top}
+th{background:#e9f2fc}code{background:#eff4f9;color:#294969;padding:1px 4px;border-radius:4px} @media(max-width:620px){.wrap{margin:14px;padding:22px;border-radius:13px}h1{font-size:27px}th,td{padding:6px}body{font-size:15px}}</style>
+</head>
+<body><main class="wrap">
+  <p>Python、Pygame 与 Windows</p>
+  <h1>林妄者场景与编辑器</h1>
+
+  <p>《林妄者》是一款由 Python 和 Pygame 开发的俯视动作游戏。方向动画、地形碰撞与独立编辑器是项目的主要实现。</p>
+  <h2>人物和场景</h2>
+  <p>行走动画按八个方向切换，停下时使用独立待机帧。沙虫荒漠地图采用分块加载。深水区、墙体和家具限制通行，进入建筑时屋顶和近处遮挡层会淡出。</p>
+  <figure><a href="game-world-map.webp"><img src="game-world-map.webp" alt="林妄者沙虫荒漠世界地图"></a><figcaption>游戏内的沙虫荒漠世界地图。</figcaption></figure>
+  <h2>寻路与地图编辑</h2>
+  <p>不同体型的角色使用各自的通行网格，移动时也会检查相邻网格能否实际通过。编辑器允许摆放和选取物件、修改属性，以及用笔刷调整可通行区域。</p>
+  <figure><a href="game-editor.webp"><img src="game-editor.webp" alt="林妄者地图编辑器与通行笔刷界面"></a><figcaption>项目自带的地图编辑器。</figcaption></figure>
+  <h2>运行与构建</h2>
+  <p>源码版依赖 Python 和 Pygame，Windows 版本可使用 PyInstaller 打包。地图、平衡配置和角色素材各自独立，开发时可以直接检查或更新对应资源。</p>
+
+  <p class="sources">资料依据《林妄者》游戏源码 README 和项目实机截图。</p>
+</main></body>
+</html>

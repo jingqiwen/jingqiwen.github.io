@@ -7,12 +7,15 @@
   <meta name="description" content="温景淇的学术主页。太原工业学院电子信息工程，关注嵌入式系统、机器人与智能感知。">
   <meta name="theme-color" content="#07101f">
   <link rel="icon" href="assets/avatar.jpg" type="image/jpeg">
-  <link rel="stylesheet" href="site.css?v=about-nebula-20261214">
-  <script defer src="site.js?v=about-nebula-20261214"></script>
-  <script defer src="honors.js?v=about-nebula-20261214"></script>
+  <link rel="stylesheet" href="site.css?v=project-list">
+  <script defer src="site.js?v=project-dialog"></script>
+  <script defer src="honors.js?v=certificate-sources"></script>
   <script defer src="notes.js"></script>
   <script defer src="star-field.js"></script>
-  <script defer src="particles.js?v=star-core-20261214"></script>
+  <script defer src="particles.js?v=about-interactions"></script>
+  <script defer src="project-robotics.js"></script>
+  <script defer src="project-other.js"></script>
+  <script defer src="projects.js"></script>
 </head>
 <body>
   <div class="star-field" id="star-field" aria-hidden="true"><canvas></canvas></div>
@@ -34,12 +37,7 @@
   <main id="home">
     <section id="about" class="profile-shell" aria-labelledby="about-title">
       <figure id="particle-galaxy" class="particle-galaxy" aria-label="交互式粒子星云背景">
-        <figcaption class="galaxy-bar">
-          <strong data-en="Particle nebula">粒子星云</strong>
-          <span class="galaxy-actions"><button type="button" id="galaxy-pause" aria-pressed="false">暂停</button><button type="button" id="galaxy-reset" data-en="Reset">复位</button></span>
-        </figcaption>
         <canvas id="particle-field" tabindex="0" aria-label="交互式粒子星云" data-en-label="Interactive particle nebula" aria-describedby="galaxy-keys"></canvas>
-        <p class="galaxy-help"><span class="galaxy-pointer" data-en="Move to disturb · Drag to rotate · Click to scatter">移动拨动 · 拖动旋转 · 点击飞溅</span><span class="galaxy-touch" data-en="Swipe to rotate · Tap to scatter">滑动旋转 · 轻点飞溅</span></p>
         <span id="galaxy-keys" class="sr-only"></span>
       </figure>
       <div class="wrap profile-wrap">
@@ -51,13 +49,31 @@
             <p class="hero-name">Jingqi Wen</p>
             <p class="hero-description" data-en="Passionate about embedded systems and artificial intelligence, focusing on the intersection of hardware and software in Electronic Information Engineering.">热爱嵌入式系统与人工智能，专注于硬件与软件结合的电子信息工程方向。</p>
             <div class="hero-meta">
-              <span class="hero-chip"><span aria-hidden="true">🎓</span> <span data-en="Electronic Information Engineering · Undergraduate">电子信息工程 · 本科生</span></span>
+              <span class="hero-chip"><span aria-hidden="true">🎓</span> <span data-en="Undergraduate Major: Electronic Information Engineering">本科专业：电子信息工程专业</span></span>
               <span class="hero-chip"><span aria-hidden="true">📍</span> <span data-en="Linfen, Shanxi, China">中国 · 山西临汾</span></span>
             </div>
             <div class="hero-clock"><span id="clock-date"></span><time id="clock-time"></time></div>
             <div class="hero-actions">
               <a class="primary" href="#projects"><span data-en="Explore projects">查看项目</span><span aria-hidden="true">↘</span></a>
-              <a class="github" href="https://github.com/jingqiwen" rel="me">GitHub <span aria-hidden="true">↗</span></a>
+              <a class="secondary" href="#notes"><span data-en="Read notes">阅读笔记</span><span aria-hidden="true">→</span></a>
+            </div>
+            <div class="hero-contact" id="contact" aria-labelledby="contact-title">
+              <h3 class="hero-contact-title" id="contact-title" data-en="Contact me">联系我</h3>
+              <div class="hero-contact-links">
+                <a class="hero-contact-link" href="mailto:2175414607@qq.com">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                  <span><span data-en="Email">邮箱</span><span class="hero-contact-value">2175414607@qq.com</span></span>
+                </a>
+                <a class="hero-contact-link" href="https://github.com/jingqiwen" rel="me">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.8-1.33-3.8-1.33-.5-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.71 2.62 1.22 3.26.93.1-.73.4-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.1-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.46 3.1-1.15 3.1-1.15.6 1.55.22 2.7.1 2.98.72.79 1.16 1.8 1.16 3.03 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.1v3.07c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg>
+                  <span>GitHub<span class="hero-contact-value">jingqiwen</span></span>
+                </a>
+                <button class="hero-contact-link" type="button" id="copy-qq" aria-label="复制 QQ 号 2175414607" data-en-label="Copy QQ number 2175414607">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="3"/><path d="M8 17v4l4-4m-4-6h.01M12 11h.01M16 11h.01"/></svg>
+                  <span>QQ<span class="hero-contact-value">2175414607</span></span>
+                </button>
+              </div>
+              <p id="contact-status" class="contact-status" role="status"></p>
             </div>
         </div>
         <dl class="focus profile-focus">
@@ -71,26 +87,7 @@
     <section id="projects" class="projects band">
       <div class="wrap">
         <div class="section-head"><p class="eyebrow">SELECTED WORK</p><h2 data-en="Selected projects">代表项目</h2></div>
-        <div class="project-grid">
-          <article class="project featured">
-            <button class="media" type="button" data-open="pingpong" aria-label="查看 Pingpong Master" data-en-label="View Pingpong Master"><img src="assets/pong-demo.jpg" alt="乒乓球机器人样机在实验室地面测试" data-en-alt="The table tennis robot prototype undergoing a lab test" width="1250" height="704" loading="lazy"><span class="media-arrow" aria-hidden="true">↗</span></button>
-            <div class="project-copy"><p class="project-type" data-en="Robotics · Machine vision">机器人 · 机器视觉</p><h3>Pingpong Master</h3><p data-en="A training system that serves, collects, and sorts table tennis balls. The collection module pairs visual recognition with a mobile chassis.">乒乓球智能训练系统，集发球、捡球和分拣于一体。捡球模块结合视觉识别与移动底盘。</p><button class="text-action" type="button" data-open="pingpong"><span data-en="Details & demo">项目与演示</span> <span aria-hidden="true">↗</span></button></div>
-          </article>
-          <article class="project featured">
-            <button class="media" type="button" data-open="soil" aria-label="查看土壤墒情检测智能车" data-en-label="View the soil sensing rover"><img src="assets/soil-robot.jpg" alt="履带式土壤检测车在户外测试" data-en-alt="Tracked soil sensing rover in an outdoor test" width="1250" height="704" loading="lazy"><span class="media-arrow" aria-hidden="true">↗</span></button>
-            <div class="project-copy"><p class="project-type" data-en="Embedded · Agricultural robotics">嵌入式 · 农业机器人</p><h3 data-en="Soil Sensing Rover">土壤墒情检测智能车</h3><p data-en="A tracked field robot with automated probes, soil and environmental sensors, and remote readings via OneNet.">履带平台搭载自动探针机构及土壤和环境传感器，并通过 OneNet 远程查看数据。</p><button class="text-action" type="button" data-open="soil"><span data-en="Project details">项目详情</span> <span aria-hidden="true">↗</span></button></div>
-          </article>
-        </div>
-        <div class="work-list">
-          <article><div><p class="project-type" data-en="Mobile robotics · Competition">移动机器人 · 竞赛</p><h3 data-en="Outdoor Autonomous Driving Smart Car">室外智能驾驶赛车</h3><p data-en="Team entry for the 19th National University Smart Car Competition, with footage from the outdoor course.">第十九届全国大学生智能汽车竞赛参赛作品，收录室外赛场视频。</p></div><button class="row-action" type="button" data-open="smartcar" aria-label="查看智能车参赛视频" data-en-label="View smart car videos">↗</button></article>
-          <article><div><p class="project-type" data-en="Underwater robotics · Mechanical design">水下机器人 · 机械设计</p><h3 data-en="Barnacle Cleaning Robot">藤壶清理机器人</h3><p data-en="A robot concept for removing barnacles from ship hulls, combining vectored propulsion, adhesion, and a cleaning module.">面向船体藤壶清理，方案集成矢量推进、吸附与清洁模块。</p></div><button class="row-action" type="button" data-open="underwater" aria-label="查看藤壶清理机器人" data-en-label="View the barnacle cleaning robot">↗</button></article>
-          <article><div><p class="project-type" data-en="RISC-V · Sensing & control">RISC-V · 感知与控制</p><h3 data-en="Smart Aquarium">观赏鱼智能生态鱼缸</h3><p data-en="A CH32V307-based system for water level, temperature, and lighting control, with scheduled feeding.">基于 CH32V307 的水位、温度和光照控制系统，支持定时喂食。</p></div><button class="row-action" type="button" data-open="aquarium" aria-label="查看智能生态鱼缸" data-en-label="View the smart aquarium">↗</button></article>
-          <article><div><p class="project-type" data-en="Android · Open source">Android · 开源</p><h3 data-en="Xiaowen Toolbox">小温工具箱</h3><p data-en="An offline-first Android toolbox for calculations, plotting, study, and media tasks.">离线优先的 Android 工具箱，涵盖计算、函数绘图、学习查询和影音处理。</p></div><a class="row-action" href="https://github.com/jingqiwen/xiaowen-toolbox" aria-label="小温工具箱 GitHub 仓库" data-en-label="Xiaowen Toolbox on GitHub">↗</a></article>
-          <article><div><p class="project-type" data-en="Embedded · Quadruped robotics">嵌入式 · 四足机器人</p><h3 data-en="Mambo Robot Dog">曼波机器狗</h3><p data-en="A quadruped integration project with STM32 firmware, a PCB, 3D-printed parts, voice recognition, and an Android controller.">四足机器人集成实践，资料包含 STM32 固件、电路板、3D 打印结构、语音模型和安卓控制端。</p></div></article>
-          <article><div><p class="project-type" data-en="Python · Interactive software">Python · 交互软件</p><h3 data-en="Lin Wang Zhe">林妄者</h3><p data-en="A Pygame action game with directional animation, obstacle-aware navigation, and scene rendering.">基于 Pygame 的 2D 动作游戏，包含多方向动画、障碍寻路和场景渲染。</p></div></article>
-          <article><div><p class="project-type" data-en="Engineering mathematics · Modeling">工程数学 · 建模</p><h3 data-en="Estimating Silicon Carbide Epitaxial Layer Thickness">碳化硅外延层厚度的确定</h3><p data-en="A mathematical modeling competition entry on estimating epitaxial layer thickness.">数学建模竞赛作品，围绕碳化硅外延层厚度的测量与求解展开。</p></div></article>
-          <article><div><p class="project-type" data-en="Science communication · Film">科学传播 · 视频</p><h3 data-en="What Is Artificial Intelligence?">什么是人工智能？</h3><p data-en="The complete competition entry for the 2025 science communication contest.">2025 年科普达人大赛参赛正片。</p></div><button class="row-action" type="button" data-open="science" aria-label="播放科普参赛正片" data-en-label="Play the complete science film">↗</button></article>
-        </div>
+        <div id="project-list" class="project-list"></div>
       </div>
     </section>
 
@@ -128,32 +125,39 @@
       </div>
     </section>
 
-    <section id="contact" class="contact band">
-      <div class="wrap">
-        <div class="section-head"><p class="eyebrow">CONTACT</p><h2 data-en="Contact me">联系我</h2></div>
-        <div class="contact-grid">
-          <a class="contact-card" href="mailto:2175414607@qq.com"><span data-en="Email">邮箱</span><strong>2175414607@qq.com</strong><span aria-hidden="true">↗</span></a>
-          <a class="contact-card" href="https://github.com/jingqiwen" rel="me"><span>GitHub</span><strong>jingqiwen</strong><span aria-hidden="true">↗</span></a>
-          <button type="button" class="contact-card" id="copy-qq" aria-label="复制 QQ 号" data-en-label="Copy QQ number"><span>QQ</span><strong>2175414607</strong><span data-en="Copy">复制</span></button>
-          <a class="contact-card" href="https://space.bilibili.com/34866937" rel="me"><span data-en="Bilibili">哔哩哔哩</span><strong>34866937</strong><span aria-hidden="true">↗</span></a>
-        </div>
-        <p id="contact-status" class="contact-status" role="status"></p>
-      </div>
-    </section>
   </main>
 
   <footer><div class="wrap footer-row"><span>© 2026 Jingqi Wen</span><div><a href="https://jingqiwen.github.io/" data-en="Original site ↗">原主页 ↗</a><a href="https://github.com/jingqiwen" rel="me">GitHub ↗</a><a href="#home" data-en="Back to top ↑">返回顶部 ↑</a></div></div></footer>
 
   <dialog id="project-dialog" aria-labelledby="dialog-title">
     <div class="dialog-body">
-      <button class="dialog-close" type="button" aria-label="关闭" data-en-label="Close" autofocus>×</button>
-      <h2 id="dialog-title"></h2><p id="dialog-description"></p>
-      <div id="dialog-media"></div>
-      <div id="dialog-playback" class="playback-bar" hidden>
-        <p id="dialog-status" role="status"></p>
-        <div><button id="dialog-quality" type="button">切换流畅版</button><button id="dialog-retry" type="button" data-en="Retry playback">重试播放</button><a id="dialog-direct" target="_blank" rel="noopener" data-en="Open high-quality MP4 ↗">打开高清 MP4 ↗</a></div>
-      </div>
-      <div id="dialog-playlist" class="playlist" hidden></div>
+      <header class="project-dialog-header">
+        <button class="dialog-close" type="button" aria-label="关闭" data-en-label="Close" autofocus>×</button>
+        <p class="project-type" id="dialog-project-type"></p>
+        <h2 id="dialog-title"></h2>
+        <div class="project-dialog-nav"></div>
+      </header>
+      <section id="project-introduction" class="project-dialog-section" aria-labelledby="project-introduction-title">
+        <h3 id="project-introduction-title" data-en="Project overview">项目介绍</h3>
+        <p id="dialog-description"></p>
+        <div class="project-overview">
+          <img class="project-dialog-cover" id="project-dialog-cover" alt="">
+          <dl id="project-details" class="project-details"></dl>
+        </div>
+      </section>
+      <section id="project-resources" class="project-dialog-section" aria-labelledby="project-resources-title">
+        <h3 id="project-resources-title" data-en="Project materials">项目资料</h3>
+        <ul id="project-files" class="project-files"></ul>
+      </section>
+      <section id="project-video" class="project-dialog-section" aria-labelledby="project-video-title" hidden>
+        <h3 id="project-video-title" data-en="Project videos">项目视频</h3>
+        <div id="dialog-playlist" class="playlist"></div>
+        <div id="dialog-media"></div>
+        <div id="dialog-playback" class="playback-bar">
+          <p id="dialog-status" role="status"></p>
+          <div><button id="dialog-quality" type="button">切换流畅版</button><button id="dialog-retry" type="button" data-en="Retry playback">重试播放</button><a id="dialog-direct" target="_blank" rel="noopener" data-en="Open high-quality MP4 ↗">打开高清 MP4 ↗</a></div>
+        </div>
+      </section>
     </div>
   </dialog>
   <dialog id="honor-dialog" aria-labelledby="certificate-title">
@@ -161,9 +165,33 @@
       <button class="dialog-close" type="button" aria-label="关闭证书" data-en-label="Close certificate" autofocus>×</button>
       <h2 id="certificate-title"></h2>
       <img alt="">
-      <a class="section-link" id="certificate-original" target="_blank" rel="noopener" data-en="Open full-size image ↗">打开完整原图 ↗</a>
+      <a class="section-link" id="certificate-original" target="_blank" rel="noopener" data-en="Open larger image ↗">打开大图 ↗</a>
+      <div class="certificate-pdfs" id="certificate-pdfs" hidden>
+        <a class="section-link" href="assets/honors/smart-car-captain.pdf" target="_blank" rel="noopener" data-en="Captain’s certificate PDF ↗">队长证书 PDF ↗</a>
+      </div>
     </div>
   </dialog>
+  <div class="project-hover" id="project-hover" aria-hidden="true" hidden>
+    <img alt=""><div><strong></strong><p></p></div>
+  </div>
+  <template id="project-row-template">
+    <article class="project-row">
+      <button class="project-open" type="button"><img alt="" loading="lazy"></button>
+      <div class="project-row-copy">
+        <p class="project-type"></p>
+        <h3><button class="project-title" type="button"></button></h3>
+        <p class="project-summary"></p>
+      </div>
+      <button class="project-expand" type="button" aria-expanded="false">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 6 5 5 5-5"/></svg>
+      </button>
+      <div class="project-expanded" hidden>
+        <p></p>
+        <span class="project-summary-count"></span>
+        <button type="button" class="project-expanded-open"></button>
+      </div>
+    </article>
+  </template>
   <div class="honor-hover" id="honor-hover" aria-hidden="true" hidden><img alt=""><strong></strong><span></span></div>
   <span class="earth-cursor" aria-hidden="true"><span>🌍</span></span>
 </body>
