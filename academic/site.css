@@ -67,11 +67,20 @@ footer a:hover{text-decoration:underline;text-underline-offset:4px}
 .eyebrow{color:var(--violet);font:650 12px IBM Plex Mono,Consolas,monospace;margin-bottom:10px}
 h2{font-size:41px;font-weight:750;line-height:1.2}
 .split{display:grid;grid-template-columns:minmax(190px,1fr) minmax(0,2.15fr);gap:44px}
-.focus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;border-top:1px solid var(--line);margin:24px 0 0;padding-top:20px}
-.focus dt{font-size:14px;font-weight:720}
-.focus dd{margin:7px 0 0;color:var(--muted);font-size:13px;line-height:1.55}
-.profile-focus{width:min(100%,1000px);gap:22px;margin-top:auto;padding-top:22px;border-color:#7db8e452}
-.profile-focus dd{color:#c4d7ea}
+.university-link{
+  align-self:center;display:flex;align-items:center;justify-content:center;gap:18px;
+  width:min(100%,360px);min-height:68px;margin-top:auto;padding:14px 20px;
+  border:1px solid #ffeb8e;border-radius:14px;background:linear-gradient(120deg,#ffe575,#ffce32);
+  color:#101d31;font-size:clamp(18px,2vw,21px);font-weight:750;line-height:1.4;
+  box-shadow:0 6px 26px #ffc72e30;transition:transform .2s,box-shadow .2s;
+}
+.university-link svg{transition:transform .2s}
+.university-link:focus-visible{outline:3px solid #fff}
+@media(hover:hover){
+  .university-link:hover{transform:translateY(-2px);box-shadow:0 8px 32px #ffcf3e50}
+  .university-link:hover svg{transform:translateX(5px)}
+}
+.university-link:active{transform:translateY(1px)}
 .projects{background:#edf2f8}
 .section-head{margin-bottom:27px}
 .project-list{border-top:1px solid #cbd7e4}
@@ -204,10 +213,11 @@ dialog::backdrop{background:#13101dd9}
   .profile-wrap{min-height:0;padding-block:34px 42px;gap:24px}.profile-heading{font-size:22px}.profile-avatar{width:60px;height:60px}.hero-kicker{font-size:13px}.hero-name{font-size:16px}
   .hero-description{font-size:15px;margin-top:13px}.hero-actions{margin-top:18px}
   .band{padding-block:46px}h2{font-size:33px}.section-head{margin-bottom:0}.projects .section-head{margin-bottom:21px}
-  .split,.note-grid{grid-template-columns:minmax(0,1fr);gap:20px}.focus{gap:10px}
+  .split,.note-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+  .university-link{min-height:60px;gap:12px}
   .project-row{grid-template-columns:clamp(78px,25vw,112px) minmax(0,1fr) 44px;gap:8px 10px;padding:11px 0}.project-open{aspect-ratio:4/3}.project-title{font-size:16px}.project-type{font-size:11px}.project-row .project-summary{display:none}.project-expanded{grid-column:1/-1}
   .dialog-body{padding:19px}.dialog-body h2{font-size:23px}.project-overview,.project-files{grid-template-columns:1fr}
   .honor-gallery .section-head,.notes .section-head{margin-bottom:18px}.honor-grid{gap:13px}.honor-caption{padding:8px}.honor-card{grid-template-rows:auto 104px}.honor-caption h3{font-size:13px}.honor-caption p{font-size:11px}.honor-year{left:5px;bottom:5px;font-size:10px;padding:3px 6px}
 }
-@media(max-width:370px){.wrap{width:calc(100% - 28px)}.focus{grid-template-columns:1fr}}
+@media(max-width:370px){.wrap{width:calc(100% - 28px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important}}
