@@ -6,13 +6,32 @@
 <title>乒乓大师 · 项目总览 PPT</title>
 <link rel="stylesheet" href="viewer.css">
 <style>
-#slide{width:100%;height:auto;max-height:70svh;object-fit:contain;touch-action:pan-y pinch-zoom}
-.stage:fullscreen img#slide{max-height:100vh}
+.stage{grid-template-columns:minmax(0,1fr)}
+#frame{position:relative;width:min(100%,70svh * 16 / 9);aspect-ratio:16/9;touch-action:pan-y pinch-zoom}
+.stage:fullscreen #frame{width:min(100%,100vh * 16 / 9)}
+#slide{width:100%;height:100%;cursor:pointer}
+button.clip,button.clip:not(:disabled):hover{position:absolute;display:block;min-height:0;padding:0;border:0;border-radius:0;background:transparent;cursor:zoom-in}
+.clip video{display:block;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.clip:not(.ready) video{opacity:0}
+.clip::after{content:"↗";position:absolute;right:4px;bottom:4px;color:white;background:#07101fca;border-radius:5px;padding:1px 6px;font:600 15px/1.5 'Segoe UI',sans-serif}
+.clip.paused::after,.clip:not(.ready)::after{content:"▶";top:50%;left:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);padding:5px 10px}
+.clip:hover,.clip:focus-visible{outline:2px solid #81daff;outline-offset:-2px}
+@media(max-width:630px){
+  .clip.ready:not(.paused)::after{right:1px;bottom:1px;padding:0 3px;font-size:11px;border-radius:3px}
+  nav .tools{flex:1 0 100%;justify-content:center}
+}
+#player{width:min(94vw,1200px);max-width:none;background:#07101f;border:1px solid #395978;border-radius:12px;padding:0;color:inherit}
+#player::backdrop{background:#010611e8}
+#player header{padding:8px 12px}
+#player video{display:block;background:#000;width:100%;height:min(74dvh,68vw);object-fit:contain}
+#player p{padding:0 16px}
+@media(max-aspect-ratio:3/4){#player video{height:60dvh}}
 #thumbnails{display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px;scrollbar-color:#4a7091 transparent}
 #thumbnails button{flex:none;width:120px;padding:3px;position:relative;background:#0b1629}
 #thumbnails img{width:100%;border-radius:4px}
 #thumbnails button[aria-current=true]{border:2px solid #81daff;padding:2px}
 #thumbnails span{position:absolute;bottom:4px;left:4px;background:#000b;color:white;padding:0 4px}
+#thumbnails .has-video span::after{content:" ▶";color:#9ee2ff;font-size:11px}
 #status{font-size:14px;margin-bottom:10px;color:#9ee2ff}
 #status:empty{display:none}
 #counter{min-width:56px;text-align:center;font-variant-numeric:tabular-nums}
@@ -25,22 +44,111 @@
 <button class="accent" id="download">下载原版 PPTX（169 MB）</button>
 </header>
 <div id="status" role="status"></div>
-<div class="stage"><img id="slide" src="slides/01.webp" alt="第 1 页" width="1920" height="1080"></div>
+<div class="stage">
+  <div id="frame"><img id="slide" src="slides/01.webp" alt="第 1 页" width="1920" height="1080"></div>
+  <dialog id="player" aria-labelledby="video-title">
+    <header><strong id="video-title"></strong><button id="close">返回幻灯片</button></header>
+    <p id="video-error" hidden>视频加载失败。<a target="_blank" rel="noopener">直接打开视频 ↗</a></p>
+  </dialog>
+</div>
 <nav aria-label="幻灯片导航">
  <div class="tools"><button id="prev">上一页</button><span id="counter" aria-live="polite"></span><button id="next">下一页</button></div>
- <div class="tools"><a class="action" id="large" target="_blank" rel="noopener">原图 ↗</a><button id="full">全屏</button></div>
+ <div class="tools"><button id="toggle" hidden>暂停视频</button><a class="action" id="large" target="_blank" rel="noopener">静态原图 ↗</a><button id="full">全屏</button></div>
 </nav>
 <div id="thumbnails" aria-label="选择幻灯片"></div>
-<p>左右滑动或按方向键翻页。在线预览展示静态页面，下载原版可在 PowerPoint 中播放动画和视频。</p>
+<p>左右滑动或按方向键翻页。带 ▶ 的页面会静音循环播放视频，点击视频可放大、拖动进度或开启声音。</p>
 </main>
 <script>
 const el = id => document.getElementById(id);
 const count = 19, slide = el('slide'), thumbs = el('thumbnails');
 const url = n => 'slides/'+String(n).padStart(2,'0')+'.webp';
-let current = 1;
+// Original PowerPoint video frames as percentages of the 16:9 slide (left, top, width, height).
+const clips = {
+  8: [['08-collector','收球移动平台',2.9635,63.5093,20.0365,33.2222]],
+  9: [['09-sorter','分拣机构',1.6198,5.25,28.7552,56.1759],
+      ['09-openmv','OpenMV 凹陷检测',43.7917,59.3333,33.8177,36.0741]],
+  10: [['10-server','智能发球系统',52.599,25.037,44.8438,47.6111]],
+  12: [['12-demo','项目应用实测',5.776,23.3241,61.9167,61.9259]]
+};
+const frame=el('frame'), stage=frame.parentElement, player=el('player'), toggle=el('toggle');
+let current, expanded, paused=false;
+function syncPlayback() {
+  for (const video of frame.querySelectorAll('video')) {
+    if (paused || player.open) video.pause();
+    else video.play().catch(updateToggle);
+  }
+  updateToggle();
+}
+function updateToggle() {
+  const allPaused = [...frame.querySelectorAll('video')].every(video=>video.paused);
+  toggle.textContent = allPaused ? '播放视频' : '暂停视频';
+}
+toggle.onclick=()=>{
+  paused=[...frame.querySelectorAll('video')].some(video=>!video.paused);
+  syncPlayback();
+};
+function expand(button,video,title) {
+  expanded=button;
+  el('video-title').textContent=title;
+  el('video-error').hidden=true;
+  el('video-error').querySelector('a').href=video.src;
+  player.append(video);
+  video.controls=true;
+  player.showModal();
+  syncPlayback();
+  if (video.error) video.load();
+  video.play().catch(()=>{}); // Native controls remain available if autoplay is blocked.
+}
+player.onclose=()=>{
+  const video=player.querySelector('video');
+  video.controls=false;
+  video.muted=true;
+  expanded.append(video);
+  syncPlayback();
+};
+el('close').onclick=()=>player.close();
+player.onclick=e=>{if (e.target===player) player.close()};
+function addClip([file,title,x,y,w,h]) {
+  const button=document.createElement('button'), video=document.createElement('video');
+  button.className='clip paused';
+  button.setAttribute('aria-label','放大播放'+title);
+  button.title='放大播放 · '+title;
+  Object.assign(button.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'});
+  video.muted=true;
+  video.defaultMuted=true;
+  video.loop=true;
+  video.playsInline=true;
+  video.setAttribute('aria-label',title);
+  video.onloadeddata=()=>button.classList.add('ready');
+  video.onplay=video.onpause=()=>{
+    button.classList.toggle('paused',video.paused);
+    updateToggle();
+  };
+  video.onerror=()=>{
+    button.classList.remove('ready');
+    if (player.contains(video)) el('video-error').hidden=false;
+    updateToggle();
+  };
+  button.onclick=()=>expand(button,video,title);
+  button.append(video);
+  frame.append(button);
+  video.src='slides/'+file+'.mp4';
+}
 function show(n) {
-  current = Math.max(1,Math.min(count,n));
+  n = Math.max(1,Math.min(count,Number.isInteger(n)?n:1));
+  if (n===current || player.open) return;
+  current=n;
+  for (const video of frame.querySelectorAll('video')) {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  }
+  frame.replaceChildren(slide);
+  if (location.hash!=='#'+current) history.replaceState(null,'','#'+current);
   el('large').href = slide.src = url(current);
+  toggle.hidden=!clips[current];
+  for (const clip of clips[current] || []) addClip(clip);
+  syncPlayback();
   el('counter').textContent = current+' / '+count;
   slide.alt = '项目总览 第 '+current+' 页';
   el('prev').disabled = current===1;
@@ -58,29 +166,31 @@ for (let i=1;i<=count;i++) {
   thumb.src=url(i);
   thumb.alt='';
   b.append(thumb,badge);
-  b.setAttribute('aria-label','第 '+i+' 页');
+  if (clips[i]) b.className='has-video';
+  b.setAttribute('aria-label','第 '+i+' 页'+(clips[i]?'，含 '+clips[i].length+' 段视频':''));
   b.onclick=()=>show(i);
   thumbs.append(b);
 }
 el('prev').onclick=()=>show(current-1);
 el('next').onclick=()=>show(current+1);
 document.addEventListener('keydown',e=>{
+  if (player.open) return;
   if (e.key==='ArrowLeft') show(current-1);
   if (e.key==='ArrowRight') show(current+1);
 });
 let start;
-slide.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null};
-slide.ontouchend=e=>{
+frame.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null};
+frame.ontouchend=e=>{
   if (!start) return;
   const dx=e.changedTouches[0].clientX-start.clientX;
   if (Math.abs(dx)>45 && Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-start.clientY)) show(current-Math.sign(dx));
   start=null;
 };
-const stage=slide.parentElement;
 el('full').hidden=!document.fullscreenEnabled;
 el('full').onclick=()=>stage.requestFullscreen();
 slide.onclick=e=>show(current+(e.clientX<innerWidth/2?-1:1));
-show(1);
+window.onhashchange=()=>show(Number(location.hash.slice(1)));
+window.onhashchange();
 
 // GitHub's single-file limit is below the original PPTX size. Reassemble the exact bytes on demand.
 const download=el('download'), statusLine=el('status');

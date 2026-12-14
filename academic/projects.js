@@ -3,8 +3,8 @@
 
   const projects = {
     pingpong: {
-      zh: ['Pingpong Master乒乓球智能训练系统', '作为团队核心成员，我负责“乒乓大师”的电控开发。我们将移动发球、自主捡球和凹陷检测分拣集成在一套系统中，为学校、俱乐部和乒乓球生产厂家提供低成本的训练与质检设备。'],
-      en: ['Pingpong Master Table Tennis Training System', 'As a core team member, I developed the control electronics for Pingpong Master. We combined mobile serving, autonomous ball collection, and visual dent detection and sorting in an affordable system for schools, clubs, and ball manufacturers.'],
+      zh: ['Pingpong Master乒乓球智能训练系统', '作为团队核心成员，我负责“乒乓大师”的电控开发。我们将移动发球、自主捡球和凹陷检测分拣集成在一套系统中。'],
+      en: ['Pingpong Master Table Tennis Training System', 'As a core team member, I developed the control electronics for Pingpong Master. We combined mobile serving, autonomous ball collection, and visual dent detection and sorting in one system.'],
       category: ['机器人 · 机器视觉', 'Robotics · Machine vision'],
       clips: [
         ['pong-full', '项目完整演示', 'Full project demonstration'], ['pong-02', '收球模块动画', 'Collection animation'],

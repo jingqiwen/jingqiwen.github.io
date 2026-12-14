@@ -8,7 +8,7 @@ const roboticsProjectMaterials = {
       {label:['硬件成本','Hardware cost'],text:['每台样机的硬件成本低于 1,000 元，让训练场和生产线都能用得起这套设备。','Prototype hardware costs less than RMB 1,000 per unit, keeping the system affordable for training facilities and factories.']}
     ],
     resources:[
-      {title:['项目总览 PPT','Project presentation'],highlight:['项目总览 PPT','Project presentation'],type:['19 页 · 在线预览与原件下载','19 slides · Preview and download'],href:'assets/projects/robotics/pingpong-slides.html'},
+      {title:['项目总览 PPT','Project presentation'],highlight:['项目总览 PPT','Project presentation'],type:['19 页 · 含 5 段视频 · 原件下载','19 slides · 5 videos · Download PPTX'],href:'assets/projects/robotics/pingpong-slides.html?v=video'},
       {title:['控制板布局','PCB layout'],highlight:['控制板正反面与 3D 旋转','Interactive PCB'],type:['正面与背面 · 可旋转缩放','Both sides · Rotate and zoom'],href:'assets/projects/robotics/pingpong-board.html'},
       {title:['系统与模块说明','System and module guide'],type:['项目资料','Project notes'],href:'assets/projects/robotics/pingpong-guide.html'},
       {title:['视觉检测示例脚本','Vision detection example'],type:['OpenMV Python','OpenMV Python'],href:'assets/projects/robotics/pingpong-detection.py'},
