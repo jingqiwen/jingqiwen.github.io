@@ -26,7 +26,7 @@ nav a:hover,nav a[aria-current]{color:#fff;border-bottom-color:#60d2ff}
 .profile-shell{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(100deg,#030914c9,#06122662 54%,#06112238);color:#ecf5ff;scroll-margin-top:0}
 .profile-wrap{position:relative;z-index:2;min-height:calc(100svh - var(--bar));display:flex;flex-direction:column;gap:clamp(22px,4vh,38px);padding-block:clamp(36px,5vh,64px) clamp(68px,9vh,96px);pointer-events:none}
 .profile-wrap a,.profile-wrap button{pointer-events:auto}
-.hero-content{max-width:530px}
+.hero-content{max-width:560px}
 .profile-heading{font-size:26px;color:#f2f8ff}
 .profile-avatar{display:block;width:74px;height:74px;margin-bottom:15px;padding:3px;object-fit:cover;border-radius:50%;border:1px solid #66a5cf;background:#0b1e37}
 .hero-kicker{display:flex;align-items:center;gap:9px;margin-bottom:15px;color:#9fd4f4;font-size:14px;font-weight:650}
@@ -34,7 +34,8 @@ nav a:hover,nav a[aria-current]{color:#fff;border-bottom-color:#60d2ff}
 h1{font-weight:750;font-size:clamp(30px,3.3vw,42px);line-height:1.12;color:#6ad8ff}
 .hero-name{font-size:17px;color:#bdcfe5;margin-top:8px;font-weight:550}
 [lang=en] .hero-name{display:none}
-.hero-description{font-size:16px;line-height:1.85;color:#d8e5f4;margin-top:19px;max-width:455px}
+.hero-description{font-size:16px;line-height:1.85;color:#d8e5f4;margin-top:19px;text-wrap:balance}
+.hero-description strong{display:block;color:#f2f8ff;margin-bottom:4px}
 .hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
 .hero-chip,.hero-clock{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:8px 13px;border:1px solid #315570;border-radius:999px;background:#10233dcf;color:#daeafa;font-size:13px;line-height:1.45}
 .hero-clock{gap:11px;margin-top:12px;font-weight:650}
