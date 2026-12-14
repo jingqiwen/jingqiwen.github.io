@@ -29,7 +29,7 @@
       zh: ['藤壶清理机器人', '团队为船体附着物清理设计了水下作业机器人，将推进、吸附、清理和控制模块集成到同一平台。图为项目资料中的三维模型。'],
       en: ['Barnacle Cleaning Robot', 'The team designed a robot for removing fouling from ship hulls. The platform integrates propulsion, adhesion, cleaning, and control. The image shows a 3D model from the project materials.'],
       category: ['水下机器人 · 机械设计', 'Underwater robotics · Mechanical design'],
-      clips: [['underwater-01', '国赛项目视频 1', 'Competition video 1'], ['underwater-02', '国赛项目视频 2', 'Competition video 2']]
+      clips: [['underwater-02', '演示视频', 'Demo video']]
     },
     aquarium: {
       zh: ['观赏鱼智能生态鱼缸', '系统使用 CH32V307 采集水位、温度和光照，驱动水泵、舵机等部件，并支持语音控制和自动喂食。'],
