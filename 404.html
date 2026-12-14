@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>找不到页面</title>
+  <script>
+    // Keep bookmarks to documents and media from before the Pages site moved.
+    if (location.hostname === 'jingqiwen.github.io' && location.pathname.startsWith('/academic/assets/')) {
+      location.replace(location.pathname.replace(/^\/academic\//, '/my-academic-page/') + location.search + location.hash);
+    }
+  </script>
+</head>
+<body>
+  <h1>找不到页面</h1>
+  <p><a href="/">返回首页</a></p>
+</body>
+</html>

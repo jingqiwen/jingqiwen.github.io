@@ -4,7 +4,7 @@
 
 这是我用 HTML、CSS 和 JavaScript 制作的个人学术主页模板，适配电脑和手机。页面包含交互星空、地球光标、学习日记、项目展示、获奖证书墙、笔记和摄影作品集，支持明暗主题切换。
 
-温景淇的[正式学术主页](https://jingqiwen.github.io/academic/)由[独立仓库](https://github.com/jingqiwen/academic)维护。
+温景淇的[正式学术主页](https://jingqiwen.github.io/my-academic-page/)由[独立仓库](https://github.com/jingqiwen/my-academic-page)维护。`academic/` 仅用于转发以前分享的网址，使用模板时可以移除。
 
 ## 使用模板
 
