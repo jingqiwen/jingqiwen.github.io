@@ -1,0 +1,22 @@
+:root{font:15px/1.5 'Segoe UI','Microsoft YaHei UI',sans-serif;color-scheme:dark;color:#edf6ff;background:#07101f}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 75% 0%,#102c49,transparent 65%) fixed;min-height:100svh}
+main{width:min(1160px,94%);margin:auto;padding:20px 0 36px}
+header,nav,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,nav{justify-content:space-between}
+header{padding-bottom:14px}
+h1{font-size:clamp(18px,2.1vw,26px);margin:6px 0 0;line-height:1.4}
+a,button,select{color:#9bdeff;text-decoration:none}
+a:hover{text-decoration:underline}
+button,.action,select{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 14px;border:1px solid #395978;border-radius:8px;font:inherit;font-weight:600;font-size:14px;background:#11263d;color:#dbefff;cursor:pointer}
+button:not(:disabled):hover,select:hover,.action:hover{border-color:#7fcbff;background:#1d3b58;text-decoration:none}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true],button[aria-pressed=true]:not(:disabled):hover,.accent,.accent:hover,button.accent:not(:disabled):hover{background:#a7e6ff;color:#0a2942;border-color:#a7e6ff}
+button:focus-visible,a:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid #91dfff;outline-offset:2px}
+p,.back{color:#b4cce1;font-size:14px}
+nav{margin:12px 0}
+.stage{position:relative;display:grid;place-items:center;overflow:hidden;border:1px solid #324963;border-radius:14px;background:#050c17}
+.stage img{display:block;max-width:100%}
+.stage:fullscreen{border:none;border-radius:0}
+[hidden]{display:none!important}
+@media(max-width:630px){.tools,nav{gap:6px}button,.action,select{padding:7px 10px;font-size:13px}main{padding-top:12px}header{gap:13px}}

@@ -2,15 +2,17 @@ const roboticsProjectMaterials = {
   pingpong: {
     cover: 'assets/pong-demo.jpg',
     details: [
-      {label:['系统模块','System modules'],text:['移动发球、视觉捡球与乒乓球外观分拣。','Mobile serving, vision-guided collection, and ball appearance sorting.']},
-      {label:['视觉示例','Vision examples'],text:['提供 OpenMV 圆形检测和颜色阈值脚本，并以 UART 发送候选球心坐标。','OpenMV examples detect candidate circles and send ball-center coordinates over UART.']},
-      {label:['资料范围','Available material'],text:['项目演示、视觉脚本、分拣脚本及 PCB 布局图。','Project demonstration, vision and sorting scripts, and a PCB layout image.']}
+      {label:['名字的由来','The name'],text:['“乒乓大师”既指我们追求的大师级智能技术，也寄托着让球友通过训练成为高手的愿望。','The name reflects two goals — to build expert training equipment and to help players master the sport.']},
+      {label:['我的工作','My role'],text:['我负责传感器、线路和控制器的布局与集成，基于 STM32 HAL 库编写嵌入式控制程序。','I integrated sensors, wiring, and controllers and wrote embedded control software using the STM32 HAL library.']},
+      {label:['研发与验证','Development and testing'],text:['团队自主研发核心算法，在 OpenMV 和 Jetson 上用 Python 实现视觉检测，使用 SolidWorks 设计机械结构，并通过 3D 打印验证。','Our team developed the algorithms, implemented vision in Python on OpenMV and Jetson, and tested our SolidWorks designs with 3D-printed prototypes.']},
+      {label:['硬件成本','Hardware cost'],text:['每台样机的硬件成本低于 1,000 元，让训练场和生产线都能用得起这套设备。','Prototype hardware costs less than RMB 1,000 per unit, keeping the system affordable for training facilities and factories.']}
     ],
     resources:[
+      {title:['项目总览 PPT','Project presentation'],highlight:['项目总览 PPT','Project presentation'],type:['19 页 · 在线预览与原件下载','19 slides · Preview and download'],href:'assets/projects/robotics/pingpong-slides.html'},
+      {title:['控制板布局','PCB layout'],highlight:['控制板正反面与 3D 旋转','Interactive PCB'],type:['正面与背面 · 可旋转缩放','Both sides · Rotate and zoom'],href:'assets/projects/robotics/pingpong-board.html'},
       {title:['系统与模块说明','System and module guide'],type:['项目资料','Project notes'],href:'assets/projects/robotics/pingpong-guide.html'},
       {title:['视觉检测示例脚本','Vision detection example'],type:['OpenMV Python','OpenMV Python'],href:'assets/projects/robotics/pingpong-detection.py'},
-      {title:['球体分拣示例脚本','Ball sorting example'],type:['OpenMV Python','OpenMV Python'],href:'assets/projects/robotics/pingpong-sorting.py'},
-      {title:['控制板布局','PCB layout'],type:['项目图片','Project image'],href:'assets/projects/robotics/pingpong-pcb.png'}
+      {title:['球体分拣示例脚本','Ball sorting example'],type:['OpenMV Python','OpenMV Python'],href:'assets/projects/robotics/pingpong-sorting.py'}
     ]
   },
   soil:{
@@ -27,13 +29,11 @@ const roboticsProjectMaterials = {
   smartcar:{
     cover:'assets/projects/robotics/smartcar-cover.webp',
     details:[
-      {label:['参赛经历','Competition experience'],text:['这是我第一次参加比赛。我主要协助学长学姐推进项目，并参与技术报告与说明文档的整理撰写。','This was my first competition. I mainly assisted senior students and contributed to the project report and documentation.']},
-      {label:['感知与定位','Perception and localization'],text:['技术报告记载了双目相机标定、SGM 立体匹配与组合惯导定位融合，用于估计锥桶位置并形成赛道地图。','The report documents calibrated stereo vision, SGM matching, and inertial-navigation fusion for cone localization and track mapping.']},
-      {label:['赛道规划','Track planning'],text:['报告记录了 Delaunay 三角剖分、三次样条中心线，以及 Frenet 坐标系下的轨迹规划，并提及 MATLAB 仿真验证。','The report describes Delaunay triangulation, spline centerlines, and Frenet-coordinate trajectory planning, with MATLAB simulation.']},
-      {label:['电控与遥测','Control and telemetry'],text:['报告描述了双路 CAN、可编程 HMI 与基于 LoRa 的轮速、电压和减震位移数据遥测。以上是报告所述的项目方案。','The report describes dual CAN buses, a programmable HMI, and LoRa telemetry for wheel speed, voltage, and suspension travel.']}
+      {label:['参赛项目','Competition'],text:['第十九届全国大学生智能汽车竞赛室外智能驾驶挑战赛。','Outdoor Autonomous Driving Challenge, 19th National University Smart Car Competition.']},
+      {label:['文档内容','Report content'],text:['报告沿着赛车从人工驾驶建图到自主行驶的流程，介绍锥桶识别、赛道中心线生成、轨迹跟踪和整车调试。','The report follows the transition from manual mapping to autonomous driving, covering cone detection, centerline generation, trajectory tracking, and vehicle testing.']}
     ],
     resources:[
-      {title:['技术报告要点与参与说明','Report notes and contribution'],type:['去名技术摘要','Name-free technical summary'],href:'assets/projects/robotics/smartcar-guide.html'}
+      {title:['室外智能驾驶挑战赛技术报告','Outdoor Autonomous Driving Challenge Technical Report'],type:['Word · 51 页 · 在线预览与下载','Word · 51 pages · Preview and download'],href:'assets/projects/robotics/smartcar-report.html'}
     ]
   },
   underwater:{

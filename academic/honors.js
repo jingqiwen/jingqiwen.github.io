@@ -29,6 +29,11 @@ const hoverResult = hoverPreview.querySelector('span');
 const canHover = matchMedia('(hover: hover) and (pointer: fine)');
 const honorFilters = [...document.querySelectorAll('[data-honor-filter]')];
 let currentHonorFilter = 'all';
+const worksheets = new Set(['energy-15', 'energy-16']);
+function honorImage(asset, thumbnail = false) {
+  const suffix = worksheets.has(asset) ? '.png' : thumbnail ? '-thumb.webp' : '.webp';
+  return 'assets/honors/' + asset + suffix;
+}
 
 function honorElement(tag, className, text) {
   const element = document.createElement(tag);
@@ -43,7 +48,7 @@ function openCertificate(item, index) {
   honorDialog.querySelector('h2').textContent = name[index];
   const image = honorDialog.querySelector('img');
   image.alt = name[index] + ' · ' + result[index];
-  image.src = 'assets/honors/' + asset + '.webp';
+  image.src = honorImage(asset);
   document.querySelector('#certificate-original').href = image.src;
   document.querySelector('#certificate-pdfs').hidden = asset !== 'smart-car';
   honorDialog.showModal();
@@ -66,7 +71,7 @@ function positionCertificatePreview(event) {
 function showCertificatePreview(event, item, index) {
   if (!canHover.matches || event.pointerType !== 'mouse') return;
   const [, , asset, name, result] = item;
-  hoverImage.src = 'assets/honors/' + asset + '-thumb.webp';
+  hoverImage.src = honorImage(asset, true);
   hoverName.textContent = name[index];
   hoverResult.textContent = result[index];
   hoverPreview.hidden = false;
@@ -87,7 +92,11 @@ function renderHonors() {
       const image = honorElement('img');
       image.loading = 'lazy';
       image.alt = '';
-      image.src = 'assets/honors/' + asset + '-thumb.webp';
+      image.src = honorImage(asset, true);
+      if (worksheets.has(asset)) {
+        preview.classList.add('worksheet');
+        preview.setAttribute('aria-label', (index ? 'View results for ' : '查看获奖原表 ') + name[index]);
+      }
       preview.append(image);
       preview.addEventListener('click', () => openCertificate(item, index));
       card.addEventListener('pointerenter', event => showCertificatePreview(event, item, index));

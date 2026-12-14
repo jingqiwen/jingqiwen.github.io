@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>乒乓大师 · 项目总览 PPT</title>
+<link rel="stylesheet" href="viewer.css">
+<style>
+#slide{width:100%;height:auto;max-height:70svh;object-fit:contain;touch-action:pan-y pinch-zoom}
+.stage:fullscreen img#slide{max-height:100vh}
+#thumbnails{display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px;scrollbar-color:#4a7091 transparent}
+#thumbnails button{flex:none;width:120px;padding:3px;position:relative;background:#0b1629}
+#thumbnails img{width:100%;border-radius:4px}
+#thumbnails button[aria-current=true]{border:2px solid #81daff;padding:2px}
+#thumbnails span{position:absolute;bottom:4px;left:4px;background:#000b;color:white;padding:0 4px}
+#status{font-size:14px;margin-bottom:10px;color:#9ee2ff}
+#status:empty{display:none}
+#counter{min-width:56px;text-align:center;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><a class="back" href="../../../index.html#projects">← 返回项目列表</a><h1>Pingpong Master · 项目总览 PPT</h1></div>
+<button class="accent" id="download">下载原版 PPTX（169 MB）</button>
+</header>
+<div id="status" role="status"></div>
+<div class="stage"><img id="slide" src="slides/01.webp" alt="第 1 页" width="1920" height="1080"></div>
+<nav aria-label="幻灯片导航">
+ <div class="tools"><button id="prev">上一页</button><span id="counter" aria-live="polite"></span><button id="next">下一页</button></div>
+ <div class="tools"><a class="action" id="large" target="_blank" rel="noopener">原图 ↗</a><button id="full">全屏</button></div>
+</nav>
+<div id="thumbnails" aria-label="选择幻灯片"></div>
+<p>左右滑动或按方向键翻页。在线预览展示静态页面，下载原版可在 PowerPoint 中播放动画和视频。</p>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const count = 19, slide = el('slide'), thumbs = el('thumbnails');
+const url = n => 'slides/'+String(n).padStart(2,'0')+'.webp';
+let current = 1;
+function show(n) {
+  current = Math.max(1,Math.min(count,n));
+  el('large').href = slide.src = url(current);
+  el('counter').textContent = current+' / '+count;
+  slide.alt = '项目总览 第 '+current+' 页';
+  el('prev').disabled = current===1;
+  el('next').disabled = current===count;
+  for (let i=0;i<count;i++) thumbs.children[i].setAttribute('aria-current', i+1===current);
+  const active = thumbs.children[current-1];
+  thumbs.scrollLeft += active.getBoundingClientRect().left-thumbs.getBoundingClientRect().left-(thumbs.clientWidth-active.offsetWidth)/2;
+}
+for (let i=1;i<=count;i++) {
+  const b=document.createElement('button');
+  const badge=document.createElement('span');
+  badge.textContent=i;
+  const thumb=new Image();
+  thumb.loading='lazy';
+  thumb.src=url(i);
+  thumb.alt='';
+  b.append(thumb,badge);
+  b.setAttribute('aria-label','第 '+i+' 页');
+  b.onclick=()=>show(i);
+  thumbs.append(b);
+}
+el('prev').onclick=()=>show(current-1);
+el('next').onclick=()=>show(current+1);
+document.addEventListener('keydown',e=>{
+  if (e.key==='ArrowLeft') show(current-1);
+  if (e.key==='ArrowRight') show(current+1);
+});
+let start;
+slide.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null};
+slide.ontouchend=e=>{
+  if (!start) return;
+  const dx=e.changedTouches[0].clientX-start.clientX;
+  if (Math.abs(dx)>45 && Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-start.clientY)) show(current-Math.sign(dx));
+  start=null;
+};
+const stage=slide.parentElement;
+el('full').hidden=!document.fullscreenEnabled;
+el('full').onclick=()=>stage.requestFullscreen();
+slide.onclick=e=>show(current+(e.clientX<innerWidth/2?-1:1));
+show(1);
+
+// GitHub's single-file limit is below the original PPTX size. Reassemble the exact bytes on demand.
+const download=el('download'), statusLine=el('status');
+download.onclick=async()=>{
+  download.disabled=true;
+  try {
+    const parts=[];
+    for (let i=1;i<=4;i++) {
+      statusLine.textContent='正在读取原版 PPTX（'+i+' / 4）';
+      const response=await fetch('slides/overview-'+i+'.bin');
+      if (!response.ok) throw Error(response.status);
+      const part=await response.blob();
+      if (part.size!==(i===4?39943576:43000000)) throw Error('Incomplete file');
+      parts.push(part);
+    }
+    const file=new Blob(parts,{type:'application/vnd.openxmlformats-officedocument.presentationml.presentation'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(file);
+    a.download='Ping-pong Master乒乓球智能训练系统.pptx';
+    a.textContent='点击保存原版 PPTX';
+    statusLine.replaceChildren(a);
+    a.click();
+    setTimeout(()=>{URL.revokeObjectURL(a.href); if(a.isConnected) a.remove()},180000);
+  } catch {
+    statusLine.textContent='下载未完成，请检查网络后重试。';
+  } finally {download.disabled=false}
+};
+</script>
+</body></html>

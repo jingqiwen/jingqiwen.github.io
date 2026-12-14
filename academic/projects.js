@@ -3,8 +3,8 @@
 
   const projects = {
     pingpong: {
-      zh: ['Pingpong Master乒乓球智能训练系统', '集移动发球、视觉捡球和缺陷分拣于一体，面向乒乓球训练场景。'],
-      en: ['Pingpong Master Table Tennis Training System', 'A table tennis training system combining mobile serving, vision-guided ball collection, and defect sorting.'],
+      zh: ['Pingpong Master乒乓球智能训练系统', '作为团队核心成员，我负责“乒乓大师”的电控开发。我们将移动发球、自主捡球和凹陷检测分拣集成在一套系统中，为学校、俱乐部和乒乓球生产厂家提供低成本的训练与质检设备。'],
+      en: ['Pingpong Master Table Tennis Training System', 'As a core team member, I developed the control electronics for Pingpong Master. We combined mobile serving, autonomous ball collection, and visual dent detection and sorting in an affordable system for schools, clubs, and ball manufacturers.'],
       category: ['机器人 · 机器视觉', 'Robotics · Machine vision'],
       clips: [
         ['pong-full', '项目完整演示', 'Full project demonstration'], ['pong-02', '收球模块动画', 'Collection animation'],
@@ -20,8 +20,8 @@
       clips: [['soil-field', '户外测试', 'Outdoor testing']]
     },
     smartcar: {
-      zh: ['室外智能驾驶赛车', '第十九届全国大学生智能汽车竞赛参赛项目，获山西室外智能驾驶挑战赛三等奖。'],
-      en: ['Outdoor Autonomous Driving Smart Car', 'An entry to the 19th National University Smart Car Competition and third-prize winner in the Shanxi Outdoor Autonomous Driving Challenge.'],
+      zh: ['室外智能驾驶赛车的文档编写', '大一上学期，我通过考核进入实验室，第一次参与学科竞赛。我主要协助学长梳理和整合项目资料，共同编写了室外智能驾驶赛车的技术报告和说明文档。'],
+      en: ['Technical Documentation for an Outdoor Autonomous Race Car', 'In my first semester at university, I passed the lab’s entrance assessment and joined my first engineering competition. I helped senior students organize the project materials and co-wrote the technical report and documentation for our autonomous race car.'],
       category: ['智能车室外赛智能驾驶栏', 'Smart Car Competition · Outdoor autonomous driving'],
       clips: [['smartcar-01', '室外演示', 'Outdoor demonstration']]
     },
@@ -183,6 +183,17 @@
     dialogTitle.textContent = title;
     dialogType.textContent = project.category[translation];
     dialogDescription.textContent = description;
+    const highlights = document.querySelector('#project-highlights');
+    const featured = resources.filter(resource => resource.highlight);
+    highlights.hidden = !featured.length;
+    highlights.replaceChildren(...featured.map(resource => {
+      const link = document.createElement('a');
+      link.href = resource.href;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = resource.highlight[translation] + ' ↗';
+      return link;
+    }));
     const dialogCover = document.querySelector('#project-dialog-cover');
     dialogCover.src = cover;
     dialogCover.alt = title;

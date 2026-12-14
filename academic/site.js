@@ -50,17 +50,26 @@ updateClock();
 setInterval(updateClock, 1000);
 document.addEventListener('site-language', updateClock);
 
-const qqButton = document.querySelector('#copy-qq');
-qqButton.addEventListener('click', async () => {
-  const number = qqButton.querySelector('.hero-contact-value').textContent;
-  const status = document.querySelector('#contact-status');
-  try {
-    await navigator.clipboard.writeText(number);
-    status.textContent = language === 'en' ? 'QQ number copied.' : 'QQ 号已复制。';
-  } catch {
-    status.textContent = language === 'en' ? 'Select and copy the QQ number.' : '可选中上面的 QQ 号手动复制。';
-  }
-});
+const contactStatus = document.querySelector('#contact-status');
+let clearContact;
+for (const button of document.querySelectorAll('button.hero-contact-link')) {
+  button.addEventListener('click', async () => {
+    const value = button.querySelector('.hero-contact-value').textContent.trim();
+    const email = button.id === 'copy-email';
+    clearTimeout(clearContact);
+    contactStatus.textContent = '';
+    try {
+      await navigator.clipboard.writeText(value);
+      contactStatus.textContent = email
+        ? (language === 'en' ? 'Email address copied.' : '已复制邮箱')
+        : (language === 'en' ? 'QQ number copied.' : 'QQ 号已复制。');
+      clearContact = setTimeout(() => { contactStatus.textContent = ''; }, 3000);
+    } catch {
+      contactStatus.textContent = (language === 'en' ? 'Select and copy manually: ' : '请手动复制 ') + value;
+    }
+  });
+}
+document.addEventListener('site-language', () => { contactStatus.textContent = ''; });
 
 const earth = document.querySelector('.earth-cursor');
 const finePointer = matchMedia('(hover:hover) and (pointer:fine)');

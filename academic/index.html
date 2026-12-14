@@ -7,15 +7,15 @@
   <meta name="description" content="温景淇的学术主页。太原工业学院电子信息工程，关注嵌入式系统、机器人与智能感知。">
   <meta name="theme-color" content="#07101f">
   <link rel="icon" href="assets/avatar.jpg" type="image/jpeg">
-  <link rel="stylesheet" href="site.css?v=profile-bio">
-  <script defer src="site.js?v=project-dialog"></script>
-  <script defer src="honors.js?v=certificate-sources"></script>
+  <link rel="stylesheet" href="site.css?v=project-media">
+  <script defer src="site.js?v=copy-contact"></script>
+  <script defer src="honors.js?v=original-tables"></script>
   <script defer src="notes.js"></script>
   <script defer src="star-field.js"></script>
   <script defer src="particles.js?v=about-interactions"></script>
-  <script defer src="project-robotics.js"></script>
+  <script defer src="project-robotics.js?v=project-media"></script>
   <script defer src="project-other.js"></script>
-  <script defer src="projects.js"></script>
+  <script defer src="projects.js?v=project-media"></script>
 </head>
 <body>
   <div class="star-field" id="star-field" aria-hidden="true"><canvas></canvas></div>
@@ -55,7 +55,10 @@
               <span class="hero-chip"><span aria-hidden="true">🎓</span> <span data-en="Undergraduate Major: Electronic Information Engineering">本科专业：电子信息工程专业</span></span>
               <span class="hero-chip"><span aria-hidden="true">📍</span> <span data-en="Linfen, Shanxi, China">中国 · 山西临汾</span></span>
             </div>
-            <div class="hero-clock"><span id="clock-date"></span><time id="clock-time"></time></div>
+            <div class="hero-meta hero-interests">
+              <div class="hero-clock"><span id="clock-date"></span><time id="clock-time"></time></div>
+              <span class="hero-chip"><span aria-hidden="true">📷</span> <span data-en="Photography">爱好摄影</span></span>
+            </div>
             <div class="hero-actions">
               <a class="primary" href="#projects"><span data-en="Explore projects">查看项目</span><span aria-hidden="true">↘</span></a>
               <a class="secondary" href="#notes"><span data-en="Read notes">阅读笔记</span><span aria-hidden="true">→</span></a>
@@ -63,10 +66,10 @@
             <div class="hero-contact" id="contact" aria-labelledby="contact-title">
               <h3 class="hero-contact-title" id="contact-title" data-en="Contact me">联系我</h3>
               <div class="hero-contact-links">
-                <a class="hero-contact-link" href="mailto:2175414607@qq.com">
+                <button class="hero-contact-link" type="button" id="copy-email" aria-label="复制邮箱 2175414607@qq.com" data-en-label="Copy email address 2175414607@qq.com">
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
                   <span><span data-en="Email">邮箱</span><span class="hero-contact-value">2175414607@qq.com</span></span>
-                </a>
+                </button>
                 <a class="hero-contact-link" href="https://github.com/jingqiwen" rel="me">
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.8-1.33-3.8-1.33-.5-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 1.71 2.62 1.22 3.26.93.1-.73.4-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.1-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.46 3.1-1.15 3.1-1.15.6 1.55.22 2.7.1 2.98.72.79 1.16 1.8 1.16 3.03 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.1v3.07c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg>
                   <span>GitHub<span class="hero-contact-value">jingqiwen</span></span>
@@ -143,6 +146,7 @@
       <section id="project-introduction" class="project-dialog-section" aria-labelledby="project-introduction-title">
         <h3 id="project-introduction-title" data-en="Project overview">项目介绍</h3>
         <p id="dialog-description"></p>
+        <div id="project-highlights" hidden></div>
         <div class="project-overview">
           <img class="project-dialog-cover" id="project-dialog-cover" alt="">
           <dl id="project-details" class="project-details"></dl>

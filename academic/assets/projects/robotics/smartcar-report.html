@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>室外智能驾驶挑战赛技术报告 · Word 预览</title>
+<link rel="stylesheet" href="viewer.css">
+<style>
+body{height:100dvh;display:flex;flex-direction:column}
+header,nav{width:min(1150px,94%);margin:auto}
+header{padding:14px 0 10px}
+nav{padding:8px 0 12px}
+main{flex:1;min-height:0;overflow:auto;width:100%;padding:0;background:#202f42;border-top:1px solid #3c5471}
+#pages{width:min(100%,870px);margin:auto;padding:12px 0}
+#pages img{display:block;width:100%;height:auto;background:white;box-shadow:0 4px 12px #050c1b55;scroll-margin-top:10px}
+#pages img+img{margin-top:14px}
+input{width:46px;font:inherit;text-align:center;border:1px solid #395978;border-radius:5px;padding:6px 2px;background:#102138}
+#page{font-variant-numeric:tabular-nums}
+select{max-width:45vw}
+@media(max-width:640px){header{padding-top:8px;gap:6px}h1{font-size:17px}nav{padding-top:0}select{max-width:100px}#pages{padding-top:4px}#zoom{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div><a class="back" href="../../../index.html#projects">← 返回项目列表</a>
+ <h1>室外智能驾驶挑战赛技术报告</h1></div>
+ <div class="tools"><a class="action accent" href="smartcar-report.docx" download="室外智能驾驶挑战赛技术报告.docx">下载 Word 原文件</a>
+ <a class="action" href="smartcar-report.pdf" target="_blank" rel="noopener">打开 PDF ↗</a></div>
+</header>
+<nav aria-label="报告导航">
+ <select id="chapter" aria-label="跳转章节">
+  <option value="1">摘要</option><option value="3">目录</option><option value="5">主要符号表</option>
+  <option value="6">第一章　方案概述</option><option value="10">第二章　问题描述</option>
+  <option value="14">第三章　技术方案</option><option value="27">第四章　方案实现</option>
+  <option value="37">第五章　测试分析</option><option value="46">第六章　作品总结</option>
+  <option value="48">参考文献</option><option value="49">附录 A　主要参数表</option><option value="50">附录 B　核心算法伪代码</option>
+ </select>
+ <div class="tools"><button id="prev" aria-label="上一页">←</button>
+ <label><input id="page" value="1" inputmode="numeric" aria-label="页码"> / 51</label>
+ <button id="next" aria-label="下一页">→</button></div>
+ <div class="tools" id="zoom"><button id="less" aria-label="缩小">−</button><button id="fit">适合宽度</button><button id="more" aria-label="放大">＋</button></div>
+</nav>
+<main tabindex="0" aria-label="Word 文档预览"><div id="pages"></div></main>
+<script>
+const el = id => document.getElementById(id);
+const view = document.querySelector('main'), pages = el('pages');
+const count = 51;
+for (let i=1;i<=count;i++) {
+  const image = new Image(1548,2189);
+  image.loading = i===1 ? 'eager' : 'lazy';
+  image.alt = '室外智能驾驶挑战赛技术报告 第 '+i+' 页';
+  image.src = 'report/'+String(i).padStart(2,'0')+'.webp';
+  pages.append(image);
+}
+let current = 1;
+function update(){
+  const stride = pages.firstChild.offsetHeight+14;
+  current = Math.min(count,Math.max(1,Math.floor((view.scrollTop+view.clientHeight*.35)/stride)+1));
+  if (view.scrollTop+view.clientHeight>=view.scrollHeight-2) current=count;
+  if (document.activeElement!==el('page')) el('page').value=current;
+  el('prev').disabled=current===1;
+  el('next').disabled=current===count;
+  el('chapter').value=[...el('chapter').options].reverse().find(o=>+o.value<=current).value;
+}
+function go(n) {
+  n=Math.min(count,Math.max(1,Math.round(Number(n))||current));
+  el('page').value=n;
+  view.scrollTop=pages.children[n-1].offsetTop-pages.firstChild.offsetTop;
+  update();
+}
+function resize(width){
+  const relative=view.scrollTop/(pages.firstChild.offsetHeight+14);
+  pages.style.width=Math.max(480,Math.min(1600,width))+'px';
+  view.scrollTop=relative*(pages.firstChild.offsetHeight+14);
+  view.scrollLeft=(view.scrollWidth-view.clientWidth)/2;
+}
+el('chapter').onchange=e=>go(e.target.value);
+el('prev').onclick=()=>go(current-1);
+el('next').onclick=()=>go(current+1);
+el('page').onchange=e=>go(e.target.value);
+el('page').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+el('less').onclick=()=>resize(pages.offsetWidth/1.2);
+el('more').onclick=()=>resize(pages.offsetWidth*1.2);
+el('fit').onclick=()=>resize(Math.min(1100,view.clientWidth-24));
+view.onscroll=update;
+window.onresize=()=>{
+  const previous=current;
+  if(innerWidth<=640) pages.style.width='';
+  go(previous);
+};
+update();
+</script>
+</body></html>

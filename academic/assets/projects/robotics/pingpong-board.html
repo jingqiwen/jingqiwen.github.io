@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>乒乓大师 · 控制板布局</title>
+<link rel="stylesheet" href="viewer.css">
+<style>
+.stage{height:clamp(340px,65svh,820px);background:radial-gradient(ellipse,#183854,#081725 82%)}
+.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(#80c6f329 1px,transparent 1.5px) center/22px 22px;pointer-events:none}
+#board canvas,#flat{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;touch-action:none;cursor:grab}
+#flat{padding:18px;pointer-events:none}
+#board canvas:active{cursor:grabbing}
+#controls{justify-content:center}
+#controls button{min-width:42px}
+#zoom{font-variant-numeric:tabular-nums;min-width:48px;text-align:center;font-size:14px;color:#acddff}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.views a{display:flex;flex-direction:column;align-items:center;padding:16px 0;gap:12px;border-radius:12px;background:#11263d;color:#daedff}
+.views img{display:block;width:76%;max-width:400px;height:auto}
+footer{margin:18px 0}
+@media(max-width:550px){.stage{height:54svh}.views{gap:8px}.views img{width:89%}#controls button{padding:6px 10px}.tools{gap:6px}}
+</style>
+<script defer src="../../three.min.js"></script>
+<script defer src="pcb-data.js"></script>
+<script defer src="pcb-viewer.js"></script>
+</head>
+<body><main>
+<header><div><a class="back" href="../../../index.html#projects">← 返回项目列表</a><h1>Pingpong Master · 控制板布局</h1></div>
+<div class="tools"><a class="action" href="pcb-front.png" target="_blank" rel="noopener">正面高清图 ↗</a>
+<a class="action" href="pcb-back.png" target="_blank" rel="noopener">背面高清图 ↗</a></div></header>
+<div class="stage" id="board"><img id="flat" src="pcb-front.png" alt="控制板正面"></div>
+<nav id="controls" aria-label="控制板视角">
+<div class="tools"><button id="front" aria-pressed="true">正面</button><button id="back" aria-pressed="false">背面</button>
+<button id="angle" disabled>立体视角</button></div>
+<div class="tools" id="manipulate" hidden>
+<button id="out" aria-label="缩小">−</button><span id="zoom">100%</span><button id="in" aria-label="放大">＋</button>
+<button id="move" aria-pressed="false">平移</button><button id="reset">复位</button></div>
+</nav>
+<p id="help">可点击正面或背面高清图查看细节。</p>
+<div class="views"><a target="_blank" rel="noopener" href="pcb-front.png"><img src="pcb-front.png" alt="正面丝印、焊盘和走线" loading="lazy">正面 · 元件布局 ↗</a>
+<a target="_blank" rel="noopener" href="pcb-back.png"><img src="pcb-back.png" alt="背面焊盘和走线" loading="lazy">背面 · 焊接面 ↗</a></div>
+<footer><p>依据嘉立创 EDA 工程 PCB1 的板框、走线与焊盘重建。板面约 70 × 90 mm，接口和开关为简化模型。U5 排针按布线端点复原，供查看布局。</p><a href="pingpong-pcb.png" target="_blank" rel="noopener">查看工程原始渲染图 ↗</a></footer>
+</main></body></html>
