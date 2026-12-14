@@ -38,8 +38,8 @@
       clips: [['aquarium', '样机完整演示', 'Full prototype demonstration']]
     },
     toolbox: {
-      zh: ['小温工具箱', '离线优先的 Android 工具箱，涵盖计算、函数绘图、学习查询和影音处理。'],
-      en: ['Xiaowen Toolbox', 'An offline-first Android toolbox for calculations, plotting, study, and media tasks.'],
+      zh: ['小温工具箱', 'v0.14.0 集成 98 个工具，可用科学计算器解方程、拖动曲线读数，或在首页直接换算单位。'],
+      en: ['Xiaowen Toolbox', 'Version 0.14.0 brings together 98 Android tools, including an equation solver, interactive graph tracing and instant unit conversion.'],
       category: ['Android · 开源', 'Android · Open source']
     },
     mambo: {

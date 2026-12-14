@@ -14,10 +14,14 @@ table{border-collapse:collapse;width:100%;margin:15px 0 20px}tr:nth-child(even){
 th{background:#e9f2fc}code{background:#eff4f9;color:#294969;padding:1px 4px;border-radius:4px} @media(max-width:620px){.wrap{margin:14px;padding:22px;border-radius:13px}h1{font-size:27px}th,td{padding:6px}body{font-size:15px}}</style>
 </head>
 <body><main class="wrap">
-  <p>Android 应用 | v0.13.1</p>
+  <p>Android 应用 | v0.14.0</p>
   <h1>小温工具箱功能与架构</h1>
 
-  <p>小温工具箱将常用计算、绘图、学习和媒体操作集中在一个 Android 应用中。首页提供搜索、分类、收藏与最近使用。</p>
+  <p>小温工具箱集中提供 98 个工具。首页既可以搜索，也可以直接计算。输入「5英尺转米」会得到 1.524 m，点击星标即可把常用工具放入收藏。</p>
+  <img src="toolbox-v014.webp" alt="深色首页、科学键盘、四次方程计算结果和数据直方图" style="display:block;width:100%;height:auto;border-radius:12px">
+  <h2>本次更新</h2>
+  <p>v0.14.0 新增 20 个工具。做实验时可根据电阻和电容计算 RC 滤波器的截止频率，用直方图观察数据分布。日常拍摄可用水平仪找平，再用曝光换算调整快门时间。</p>
+  <p>科学计算器的 MODE 菜单可切换方程、统计、矩阵和绘图。多项式模式按降幂排列系数，输入 1, 0, -5, 0, 4 即可求出四个实根。ALPHA 键可存取九个临时变量。</p>
   <h2>工具一览</h2>
   <table>
     <thead><tr><th scope="col">类别</th><th scope="col">工具举例</th></tr></thead>
@@ -32,8 +36,9 @@ th{background:#e9f2fc}code{background:#eff4f9;color:#294969;padding:1px 4px;bord
   <h2>应用架构</h2>
   <p>Kotlin 和 Jetpack Compose 构建各工具界面。工具通过统一注册表接入首页与搜索，设置与使用记录保存在设备本地。词义例句补充和检查更新是可选的联网功能。</p>
   <h2>获取</h2>
-  <p>安装环境为 Android 8.0（API 26）及以上。参见 <a href="https://github.com/jingqiwen/xiaowen-toolbox">项目源码与 README</a> 和 <a href="https://github.com/jingqiwen/xiaowen-toolbox/releases/tag/v0.13.1">v0.13.1 发布页</a>。</p>
+  <p><a href="https://github.com/jingqiwen/xiaowen-toolbox/releases/download/v0.14.0/xiaowen-toolbox-v0.14.0-release.apk">下载签名 APK（14.6 MB）</a></p>
+  <p>安装环境为 Android 8.0（API 26）及以上。参见 <a href="https://github.com/jingqiwen/xiaowen-toolbox">项目源码与 README</a> 和 <a href="https://github.com/jingqiwen/xiaowen-toolbox/releases/tag/v0.14.0">v0.14.0 发布页</a>。</p>
 
-  <p class="sources">资料依据项目 README、Android 构建配置和应用资源。封面使用项目的计算器启动图标。</p>
+  <p class="sources">资料依据项目 README、Android 构建配置和应用资源。界面截图来自 Android 11 模拟器。</p>
 </main></body>
 </html>

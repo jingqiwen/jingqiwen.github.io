@@ -1,8 +1,9 @@
 const otherProjectMaterials = {
   toolbox: {
-    cover: 'assets/projects/other/toolbox-cover.webp',
+    cover: 'assets/projects/other/toolbox-cover-v014.webp',
     details: [
-      { label: ['适用平台', 'Platform'], text: ['Android 8.0 及以上。v0.13.1 的项目文档收录 78 个工具。', 'Android 8.0 and newer. The v0.13.1 documentation lists 78 tools.'] },
+      { label: ['适用平台', 'Platform'], text: ['Android 8.0 及以上。v0.14.0 新增 20 个工具，共 98 个。', 'Android 8.0 and newer. Version 0.14.0 adds 20 tools for a total of 98.'] },
+      { label: ['本版亮点', 'What’s new'], text: ['科学计算器支持四次以内多项式实根、位运算和七种回归。新增气泡水平仪、RC 滤波计算、数据直方图和文本流水线。', 'The calculator adds real roots through degree four, bitwise operations and seven regression models. New tools include a bubble level, RC filter calculator, histogram and text processing pipeline.'] },
       { label: ['功能分类', 'Tool categories'], text: ['随机工具、计算与转换、文本与编码、影音图像、函数绘图、学习查询和实用工具。', 'Randomization, calculation and conversion, text and encoding, media, function plotting, study, and everyday utilities.'] },
       { label: ['应用结构', 'Architecture'], text: ['使用 Kotlin 和 Jetpack Compose。工具注册表连接各工具界面，首页提供分类、收藏、最近使用和搜索。', 'Built with Kotlin and Jetpack Compose. A registry connects the tool screens to categories, favorites, recents, and search.'] },
       { label: ['离线使用', 'Offline use'], text: ['常用工具在设备上运行。词义与例句补充、版本检查由用户选择是否联网。', 'Common tools run on the device. Online vocabulary lookups and update checks are optional.'] }
@@ -10,7 +11,8 @@ const otherProjectMaterials = {
     resources: [
       { title: ['功能与架构一览', 'Features and architecture'], type: ['项目资料', 'Project notes'], href: 'assets/projects/other/toolbox-guide.html' },
       { title: ['源码与 README', 'Source code and README'], type: ['GitHub 仓库', 'GitHub repository'], href: 'https://github.com/jingqiwen/xiaowen-toolbox' },
-      { title: ['Android 安装包 v0.13.1', 'Android release v0.13.1'], type: ['GitHub Release', 'GitHub release'], href: 'https://github.com/jingqiwen/xiaowen-toolbox/releases/tag/v0.13.1' }
+      { title: ['下载 Android 安装包 v0.14.0', 'Download Android v0.14.0'], type: ['APK · 14.6 MB', 'APK · 14.6 MB'], href: 'https://github.com/jingqiwen/xiaowen-toolbox/releases/download/v0.14.0/xiaowen-toolbox-v0.14.0-release.apk' },
+      { title: ['v0.14.0 更新说明', 'v0.14.0 release notes'], type: ['GitHub Release', 'GitHub release'], href: 'https://github.com/jingqiwen/xiaowen-toolbox/releases/tag/v0.14.0' }
     ]
   },
   mambo: {
