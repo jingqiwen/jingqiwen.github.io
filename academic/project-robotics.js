@@ -9,7 +9,7 @@ const roboticsProjectMaterials = {
     ],
     resources:[
       {title:['项目总览 PPT','Project presentation'],highlight:['项目总览 PPT','Project presentation'],type:['19 页 · 含 5 段视频 · 原件下载','19 slides · 5 videos · Download PPTX'],href:'assets/projects/robotics/pingpong-slides.html?v=video'},
-      {title:['控制板布局','PCB layout'],highlight:['控制板正反面与 3D 旋转','Interactive PCB'],type:['正面与背面 · 可旋转缩放','Both sides · Rotate and zoom'],href:'assets/projects/robotics/pingpong-board.html'},
+      {title:['控制板布局','PCB layout'],type:['正面与背面 · 可旋转缩放','Both sides · Rotate and zoom'],href:'assets/projects/robotics/pingpong-board.html'},
       {title:['系统与模块说明','System and module guide'],type:['项目资料','Project notes'],href:'assets/projects/robotics/pingpong-guide.html'},
       {title:['视觉检测示例脚本','Vision detection example'],type:['OpenMV Python','OpenMV Python'],href:'assets/projects/robotics/pingpong-detection.py'},
       {title:['球体分拣示例脚本','Ball sorting example'],type:['OpenMV Python','OpenMV Python'],href:'assets/projects/robotics/pingpong-sorting.py'}
